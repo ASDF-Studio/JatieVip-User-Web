@@ -34,6 +34,38 @@ export const Reviews: React.FC = (): React.ReactElement => {
       Let's Go!!! Reply…`,
       authorName: 'Mary Pine-Calderon',
     },
+    {
+      url: '/assets/landing/reviews/before_After_1@2x.png',
+      title: ``,
+      desc: `I have energy and strength back to do things that I haven't been able to do for 
+      a while  I even got up waterskiing again which was so awesome. Thanks for all the effort 
+      that has gone into making the move app, I can see there has been a lot of thought and work 
+      that goes into it and people like myself benefit from it if we put in the effort too. I 
+      have been surprised to see comments about having to pay for it, I think it is well worth 
+      the money and the only expensive thing is having to buy new clothes because my body shape 
+      is changing because  the app works so well!`,
+      authorName: '',
+    },
+    {
+      url: '/assets/landing/reviews/before_After_2@2x.png',
+      title: ``,
+      desc: `What I learned during the 90 day challenge,
+      You must be your own accountability person, no matter how long you’ve been working out 
+      you don’t know everything.  You have good days and bad days.  You need to trust the process, 
+      not rush the process.  And your only limit is you! From 198 lbs to 162 lbs, from a size 12 
+      to a size 6, to getting pregnant at the end of the challenge.  It was a struggle with very 
+      little motivation and zero accountability, and lots of hard work.  But every single day I 
+      was in the gym twice a day.  175 move workouts completed.  Many dance cardio classes, mixed 
+      with strength training.  Here’s to never giving up and trusting the process.  
+      `,
+      authorName: '',
+    },
+    {
+      url: '/assets/landing/reviews/before_After_3@2x.png',
+      title: ``,
+      desc: `90-Day Transformation participant`,
+      authorName: '',
+    },
     // {
     //   url: 'https://images.unsplash.com/photo-1661961112951-f2bfd1f253ce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2672&q=80',
     // },
@@ -146,11 +178,19 @@ export const Reviews: React.FC = (): React.ReactElement => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                 </svg>
               </div>
-              <hr
+              {/* <hr
                 className={`w-[240px] p-1 bg-[#e2fcff] relative rounded-full 
                 after:absolute after:block after:inline-block after:-inset-1 
-                after:bg-[#19a3d1] after:w-[120px] ${slidePointer[currentIndex].pointer}:left-[120px]`}
-              />
+                after:bg-[#19a3d1] after:w-[120px] `}
+              /> */}
+              <div className="flex">
+                <hr className={`w-[48px] p-1 ${currentIndex === 0 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`} rounded-l `} />
+                <hr className={`w-[48px] p-1 ${currentIndex === 1 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`} `} />
+                <hr className={`w-[48px] p-1 ${currentIndex === 2 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`}  `} />
+                <hr className={`w-[48px] p-1 ${currentIndex === 3 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`}  `} />
+                <hr className={`w-[48px] p-1 ${currentIndex === 4 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`} rounded-r `} />
+              </div>
+              {/* <span className={`w-[240px] py-1 bg-[#e2fcff] rounded-full `} /> */}
               {/* <hr
                 className="w-[240px] p-1 bg-[#e2fcff] relative rounded-full 
                 after:absolute after:block after:inline-block after:-inset-1 
@@ -231,7 +271,7 @@ export const Reviews: React.FC = (): React.ReactElement => {
             <hr
               className={`w-[240px] p-1 bg-[#e2fcff] relative rounded-full 
                 after:absolute after:block after:inline-block after:-inset-1 
-                after:bg-[#19a3d1] after:w-[120px] ${slidePointer[currentIndex].pointer}:left-[120px]`}
+                after:bg-[#19a3d1] after:w-[120px] `}
             />
           </div>
         </div>
