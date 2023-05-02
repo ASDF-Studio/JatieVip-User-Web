@@ -268,11 +268,19 @@ export const Reviews: React.FC = (): React.ReactElement => {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
               </svg>
             </div>
-            <hr
+            {/* <hr
               className={`w-[240px] p-1 bg-[#e2fcff] relative rounded-full 
                 after:absolute after:block after:inline-block after:-inset-1 
                 after:bg-[#19a3d1] after:w-[120px] `}
-            />
+            /> */}
+
+            <div className="flex">
+              <hr className={`w-[48px] p-1 ${currentIndex === 0 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`} rounded-l `} />
+              <hr className={`w-[48px] p-1 ${currentIndex === 1 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`} `} />
+              <hr className={`w-[48px] p-1 ${currentIndex === 2 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`}  `} />
+              <hr className={`w-[48px] p-1 ${currentIndex === 3 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`}  `} />
+              <hr className={`w-[48px] p-1 ${currentIndex === 4 ? `bg-[#19a3d1]` : `bg-[#e2fcff]`} rounded-r `} />
+            </div>
           </div>
         </div>
       </div>
