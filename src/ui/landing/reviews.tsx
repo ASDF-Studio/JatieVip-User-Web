@@ -63,7 +63,7 @@ export const Reviews: React.FC = (): React.ReactElement => {
     {
       url: '/assets/landing/reviews/before_After_3@2x.png',
       title: `90 Day Fitness Challenge Transformation`,
-      desc: ``,
+      desc: `90-Day Transformation participant`,
       authorName: 'Anna Hawk',
     },
     // {
