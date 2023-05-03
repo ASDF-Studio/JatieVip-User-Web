@@ -36,7 +36,7 @@ export const Reviews: React.FC = (): React.ReactElement => {
     },
     {
       url: '/assets/landing/reviews/before_After_1@2x.png',
-      title: ``,
+      title: `90 Day Fitness Challenge Transformation`,
       desc: `I have energy and strength back to do things that I haven't been able to do for 
       a while  I even got up waterskiing again which was so awesome. Thanks for all the effort 
       that has gone into making the move app, I can see there has been a lot of thought and work 
@@ -44,11 +44,11 @@ export const Reviews: React.FC = (): React.ReactElement => {
       have been surprised to see comments about having to pay for it, I think it is well worth 
       the money and the only expensive thing is having to buy new clothes because my body shape 
       is changing because  the app works so well!`,
-      authorName: '',
+      authorName: 'Amanda Cooper',
     },
     {
       url: '/assets/landing/reviews/before_After_2@2x.png',
-      title: ``,
+      title: `90 Day Fitness Challenge Transformation`,
       desc: `What I learned during the 90 day challenge,
       You must be your own accountability person, no matter how long you’ve been working out 
       you don’t know everything.  You have good days and bad days.  You need to trust the process, 
@@ -58,13 +58,13 @@ export const Reviews: React.FC = (): React.ReactElement => {
       was in the gym twice a day.  175 move workouts completed.  Many dance cardio classes, mixed 
       with strength training.  Here’s to never giving up and trusting the process.  
       `,
-      authorName: '',
+      authorName: 'Mackenzie Ray',
     },
     {
       url: '/assets/landing/reviews/before_After_3@2x.png',
-      title: ``,
-      desc: `90-Day Transformation participant`,
-      authorName: '',
+      title: `90 Day Fitness Challenge Transformation`,
+      desc: ``,
+      authorName: 'Anna Hawk',
     },
     // {
     //   url: 'https://images.unsplash.com/photo-1661961112951-f2bfd1f253ce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2672&q=80',
