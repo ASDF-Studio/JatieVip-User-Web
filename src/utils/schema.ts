@@ -11,6 +11,11 @@ export const updateProfileSchema = yup.object({
     .max(15, 'Last name must be at most 15 characters')
     .matches(/^([A-Za-z])+$/, 'Last name must not contain special characters and whitespaces')
     .required('required field'),
+  email: yup
+    .string()
+    .max(30, 'Email address must be at most 30 characters')
+    .matches(/^([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})+$/, 'Email must contain correct format')
+    .required('required field'),
   birthDay: yup.string().required('required field'),
   gender: yup.string().required('required field'),
 })
