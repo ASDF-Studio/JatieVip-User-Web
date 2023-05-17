@@ -3,6 +3,7 @@ export type IUser = {
   username: string
   first_name: string
   last_name: string
+  email: string
   phone_number: string
   public: boolean
   date_of_birth: string

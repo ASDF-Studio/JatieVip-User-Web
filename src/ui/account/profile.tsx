@@ -13,6 +13,7 @@ import { arrayBufferToBase64 } from 'utils/helper'
 type FormValues = {
   firstName: string
   lastName: string
+  email: string
   phoneNumber: string
   birthDay: string
   gender: string
@@ -31,6 +32,7 @@ export const Profile = () => {
     initialValues: {
       firstName: user?.first_name || '',
       lastName: user?.last_name || '',
+      email: user?.email || '',
       phoneNumber: user?.phone_number || '',
       birthDay: user?.date_of_birth || '',
       gender: user?.gender || 'male',
@@ -38,12 +40,13 @@ export const Profile = () => {
       imageURL: user?.photo || null,
     },
     validationSchema: updateProfileSchema,
-    onSubmit: async ({ firstName, lastName, birthDay, gender, isPublic, imageURL }) => {
+    onSubmit: async ({ firstName, lastName, email, birthDay, gender, isPublic, imageURL }) => {
       setLoading(true)
       try {
         const res = await axios.post('/api/user/update', {
           last_name: lastName,
           first_name: firstName,
+          email,
           date_of_birth: birthDay,
           public: isPublic,
           photo: imageURL,
@@ -95,7 +98,7 @@ export const Profile = () => {
 
   const { setFieldTouched, touched, errors, setFieldValue } = formik
 
-  const { firstName, lastName, phoneNumber, birthDay, gender, isPublic, imageURL } = formik.values
+  const { firstName, lastName, email, phoneNumber, birthDay, gender, isPublic, imageURL } = formik.values
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -120,13 +123,7 @@ export const Profile = () => {
 
         <div className="flex flex-col gap-1.5 w-full">
           <Typography variant="bodyBold">Profile Picture</Typography>
-          <input
-            className="hidden"
-            type="file"
-            accept="image/*"
-            ref={inputRef}
-            onChange={() => handleImageChange()}
-          />
+          <input className="hidden" type="file" accept="image/*" ref={inputRef} onChange={() => handleImageChange()} />
           <div className="flex gap-2.5 w-full">
             <Button
               onClick={() => {
@@ -194,6 +191,15 @@ export const Profile = () => {
             value={lastName}
             name="lastName"
             placeholder="Last Name"
+            onChange={handleInputChange}
+            className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+          />
+          <Input
+            helperText={touched.email && errors.email}
+            status={touched.email && errors.email ? 'error' : ''}
+            value={email}
+            name="email"
+            placeholder="Email"
             onChange={handleInputChange}
             className="rounded-[22px] py-[2px] px-3 bg-border-grey"
           />

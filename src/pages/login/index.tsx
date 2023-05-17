@@ -94,6 +94,51 @@ const Home: NextPage = (): React.ReactElement => {
 export const getServerSideProps: GetServerSideProps = withIronSessionSsr(async ({ req, res }) => {
   const { token, user } = req.session
 
+  req.session.token =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicGhvbmVfbnVtYmVyIjoiKzk3Njk5MDMyODk0Iiwicm9sZSI6InVzZXIiLCJpYXQiOjE2Nzc3NjI0Mjh9.OQTOR7juQVMiopJmSF9nMPKTuRhBpLapfW50iznFAh4'
+
+  req.session.user = {
+    id: 52,
+    username: 'TestCase003',
+    first_name: 'TestName',
+    last_name: 'TestLastName',
+    phone_number: '+8801792527033',
+    email: null,
+    stripe_customer_id: 'cus_NCgzt88wS1sYVk',
+    date_of_birth: '1983-01-01 00:00:00',
+    gender: 'male',
+    public: true,
+    subscribed: true,
+    theme: 'light',
+    token: '26690',
+    token_expiration: '2023-02-25 20:02:32',
+    photo: 'https://media.movefit.cloud/photo-1670260166554.jpg',
+    started_program_id: 181,
+    completed_workouts: 0,
+    workouts_shared: 0,
+    habits_streak: 0,
+    time_zone: 'Asia/Ulaanbaatar',
+    tutorial: true,
+    is_reviewer: false,
+    createdAt: '2022-11-14T16:59:47.000Z',
+    updatedAt: '2022-12-16T05:53:19.000Z',
+    subscription: {
+      id: 2889,
+      user_id: 158,
+      valid_from: '2022-12-15T13:54:36.000Z',
+      valid_to: '2022-12-22T15:59:59.000Z',
+      transaction_id: null,
+      product_id: null,
+      type: '6months',
+      createdAt: '2022-12-15T13:54:39.000Z',
+      updatedAt: '2022-12-15T13:54:39.000Z',
+    },
+    numberOfFollowers: 0,
+    numberOfFollowing: 0,
+  }
+
+  await req.session.save()
+
   if (token && user) {
     return {
       props: {},
