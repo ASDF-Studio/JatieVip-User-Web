@@ -15,6 +15,7 @@ import { builtinDecode, getDimenstionSquare, imageToWebp, resize } from 'utils/i
 type FormValues = {
   firstName: string
   lastName: string
+  email: string
   birthDay: string
   gender: string
   isPublic: boolean
@@ -32,18 +33,20 @@ const Step4: React.FC = (): React.ReactElement => {
     initialValues: {
       firstName: user?.first_name || '',
       lastName: user?.last_name || '',
+      email: user?.email || '',
       birthDay: user?.date_of_birth || '',
       gender: user?.gender,
       isPublic: user?.public || false,
       imageURL: user?.photo || null,
     },
     validationSchema: updateProfileSchema,
-    onSubmit: async ({ lastName, firstName, birthDay, isPublic, imageURL, gender }) => {
+    onSubmit: async ({ lastName, firstName, email, birthDay, isPublic, imageURL, gender }) => {
       setLoading(true)
       try {
         await axios.post('/api/user/update', {
           last_name: lastName,
           first_name: firstName,
+          email,
           date_of_birth: birthDay,
           public: isPublic,
           photo: imageURL,
@@ -66,7 +69,7 @@ const Step4: React.FC = (): React.ReactElement => {
 
   const { setFieldTouched, setFieldValue, errors, touched } = formik
 
-  const { firstName, lastName, birthDay, gender, isPublic, imageURL } = formik.values
+  const { firstName, lastName, email, birthDay, gender, isPublic, imageURL } = formik.values
 
   const handleImageChange = async () => {
     const files = inputRef.current?.files
@@ -171,6 +174,16 @@ const Step4: React.FC = (): React.ReactElement => {
                   type="text"
                   helperText={touched.lastName && errors.lastName}
                   status={touched.lastName && errors.lastName ? 'error' : 'primary'}
+                  onChange={handleInputChange}
+                  className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+                />
+                <Input
+                  value={email}
+                  name="email"
+                  placeholder="Email"
+                  type="text"
+                  helperText={touched.email && errors.email}
+                  status={touched.email && errors.email ? 'error' : 'primary'}
                   onChange={handleInputChange}
                   className="rounded-[22px] py-[2px] px-3 bg-border-grey"
                 />
