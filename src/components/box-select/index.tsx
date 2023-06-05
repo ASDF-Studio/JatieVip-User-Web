@@ -1,4 +1,6 @@
 import { Typography } from '@mui/material'
+// eslint-disable-next-line import/no-cycle
+import { Button } from 'components'
 import { Dispatch, FC, ReactElement, SetStateAction } from 'react'
 import { ISelectedProduct } from 'services/types'
 import { Circle } from '../circle'
@@ -8,6 +10,7 @@ type BoxSelect = {
   value: string
   discountValue?: string
   weight?: number
+  promo?: string
 }
 
 type Props = {
@@ -23,12 +26,12 @@ export const BoxSelect: FC<Props> = ({ onChange = undefined, data, classname = '
   return (
     <div className={`flex flex-col sm:flex-row w-full items-center ${gap}`}>
       {data &&
-        data.map(({ weight, title, value, discountValue = null }, index) => {
+        data.map(({ weight, title, value, promo, discountValue = null }, index) => {
           return (
             <div
               key={index}
               onClick={() => onChange(data[index] as ISelectedProduct)}
-              className={`h-[100px] w-full rounded-[24px] flex gap-[1.188rem] items-center pl-[2.125rem] hover:cursor-pointer ${[
+              className={`h-[130px] w-full rounded-[24px] flex gap-[1.188rem] items-center pl-[2.125rem] hover:cursor-pointer ${[
                 weight === selected?.weight && 'border-2 border-border-blue shadow-boxSelect',
                 classname,
               ].join(' ')}`}
@@ -36,6 +39,11 @@ export const BoxSelect: FC<Props> = ({ onChange = undefined, data, classname = '
               <Circle checked={weight === selected?.weight} />
               <div className="flex flex-col gap-py">
                 <Typography variant="body4">{title}</Typography>
+                <Button loading={false} disabled className="w-full h-[25px] text-[#C648C4] bg-[#EAF5F9]">
+                  <Typography className="text-[12px]" variant="body4">
+                    {promo}
+                  </Typography>
+                </Button>
 
                 <div className="flex flex-col">
                   <Typography className="text-fill-grey leading-normal" variant="body4">
