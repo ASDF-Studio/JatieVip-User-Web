@@ -48,7 +48,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
 
     try {
       setLoading(true)
-      // await sendCode(`+${phoneNumber}`, captchaCode)
+      await sendCode(`+${phoneNumber}`, captchaCode)
       onChangeStep('step2')
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -57,6 +57,20 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
     } finally {
       recaptchaRef.current.reset()
       setLoading(false)
+    }
+  }
+
+  // eslint-disable-next-line consistent-return
+  const phoneFormat = (number) => {
+    try {
+      const phnNumber = phoneUtil.parse(`+${number}`)
+      const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('').slice(1)
+
+      return phoneNumberFormat
+    } catch (error) {
+      if (error) {
+        return number
+      }
     }
   }
 
@@ -97,12 +111,15 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
                 onChange={(phone) => {
                   setError(null)
 
-                  const phnNumber = phoneUtil.parse(`+${phone}`)
-                  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('').slice(1)
+                  const formatedNum = phoneFormat(phone)
+
+                  // const phnNumber = phoneUtil.parse(`+${phone}`)
+                  // const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('').slice(1)
+
                   handleChangeForm({
                     target: {
                       name: 'phoneNumber',
-                      value: phoneNumberFormat,
+                      value: formatedNum,
                     },
                   })
                 }}
