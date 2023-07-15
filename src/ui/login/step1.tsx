@@ -12,6 +12,11 @@ import 'react-phone-input-2/lib/material.css'
 import { AxiosError } from 'axios'
 import ReCAPTCHA from 'react-google-recaptcha'
 
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const phoneUtil = require('google-libphonenumber').PhoneNumberUtil.getInstance()
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const PNF = require('google-libphonenumber').PhoneNumberFormat
+
 type Props = {
   onChangeStep: Dispatch<LoginSteps>
   handleChangeForm: (event: React.ChangeEvent<HTMLInputElement>) => void
@@ -43,7 +48,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
 
     try {
       setLoading(true)
-      await sendCode(`+${phoneNumber}`, captchaCode)
+      // await sendCode(`+${phoneNumber}`, captchaCode)
       onChangeStep('step2')
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -91,10 +96,13 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
                 autoFormat={false}
                 onChange={(phone) => {
                   setError(null)
+
+                  const phnNumber = phoneUtil.parse(`+${phone}`)
+                  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('').slice(1)
                   handleChangeForm({
                     target: {
                       name: 'phoneNumber',
-                      value: phone,
+                      value: phoneNumberFormat,
                     },
                   })
                 }}
