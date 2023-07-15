@@ -4,6 +4,11 @@ import { withIronSessionApiRoute } from 'iron-session/next'
 import { AuthService } from 'services'
 import { ApiErrorResponse } from 'services/api'
 
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const phoneUtil = require('google-libphonenumber').PhoneNumberUtil.getInstance()
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const PNF = require('google-libphonenumber').PhoneNumberFormat
+
 const loginRoute = async (req: NextApiRequest, res: NextApiResponse) => {
   const { phoneNumber, token } = req.body
 
@@ -11,9 +16,12 @@ const loginRoute = async (req: NextApiRequest, res: NextApiResponse) => {
     res.status(401).json({ message: 'validation error' })
   }
 
+  const phnNumber = phoneUtil.parse(phoneNumber)
+  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('')
+
   try {
     const data = await AuthService.verifyLogin({
-      phoneNumber,
+      phoneNumber: phoneNumberFormat,
       token,
     })
 
@@ -22,7 +30,6 @@ const loginRoute = async (req: NextApiRequest, res: NextApiResponse) => {
     delete user.myPreference
     delete user.userGoals
     delete user.enrolledPrograms
-
 
     req.session.token = data.token
     req.session.user = user

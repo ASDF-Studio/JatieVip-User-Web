@@ -3,11 +3,13 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import { withIronSessionApiRoute } from 'iron-session/next'
 import { AuthService } from 'services'
 import { ApiErrorResponse } from 'services/api'
-import { isEmpty } from 'lodash'
+import { isEmpty, split } from 'lodash'
 import axios from 'axios'
 import requestIp from 'request-ip'
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const phoneUtil = require('google-libphonenumber').PhoneNumberUtil.getInstance()
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const PNF = require('google-libphonenumber').PhoneNumberFormat
 
 const verifyRoute = async (req: NextApiRequest, res: NextApiResponse) => {
   const { phoneNumber, captcha = null } = req.body
@@ -18,7 +20,13 @@ const verifyRoute = async (req: NextApiRequest, res: NextApiResponse) => {
     return
   }
 
-  const isValidPhoneNumber = phoneUtil.isValidNumber(phoneUtil.parse(phoneNumber))
+  const phnNumber = phoneUtil.parse(phoneNumber)
+  const isValidPhoneNumber = phoneUtil.isValidNumber(phnNumber)
+  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('')
+
+  // console.log('########### ', phonenUmberFormat)
+
+  // const isValidPhoneNumber = phoneUtil.isValidNumber(phoneUtil.parse(phoneNumber))
 
   if (!isValidPhoneNumber) {
     res.status(400).json({ message: `The 'To' number ${phoneNumber} is not a valid phone number.` })
@@ -46,7 +54,7 @@ const verifyRoute = async (req: NextApiRequest, res: NextApiResponse) => {
 
   try {
     await AuthService.login({
-      phoneNumber,
+      phoneNumber: phoneNumberFormat,
       userIp,
     })
 

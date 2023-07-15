@@ -31,19 +31,6 @@ export const AuthProvider: FC<{ children: React.ReactNode; userContext?: IUser }
   }
 
   const sendCode = async (phoneNumber: string, captcha: string) => {
-    if (phoneNumber.startsWith('+610')) {
-      // Australian number issue
-      // eslint-disable-next-line no-param-reassign
-      phoneNumber = phoneNumber.slice(0, 3) + phoneNumber.slice(4)
-      // console.log('########  ', phoneNumber)
-    }
-
-    if (phoneNumber.startsWith('+3530')) {
-      // Ireland number issue
-      // eslint-disable-next-line no-param-reassign
-      phoneNumber = phoneNumber.slice(0, 4) + phoneNumber.slice(5)
-      // console.log(phoneNumber);
-    }
     await axios.post('/api/sendVerify', {
       phoneNumber,
       captcha,
