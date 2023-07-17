@@ -17,7 +17,7 @@ const loginRoute = async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   const phnNumber = phoneUtil.parse(phoneNumber)
-  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('')
+  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.E164)
 
   try {
     const data = await AuthService.verifyLogin({

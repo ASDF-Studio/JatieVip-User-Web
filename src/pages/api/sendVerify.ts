@@ -12,7 +12,7 @@ const phoneUtil = require('google-libphonenumber').PhoneNumberUtil.getInstance()
 const PNF = require('google-libphonenumber').PhoneNumberFormat
 
 const verifyRoute = async (req: NextApiRequest, res: NextApiResponse) => {
-  const { phoneNumber, captcha = null } = req.body
+  let { phoneNumber, captcha = null } = req.body
 
   if (typeof phoneNumber !== 'string' || isEmpty(phoneNumber) || isEmpty(captcha) || phoneNumber.length < 3) {
     res.status(400).json({ message: 'validation error' })
@@ -22,11 +22,8 @@ const verifyRoute = async (req: NextApiRequest, res: NextApiResponse) => {
 
   const phnNumber = phoneUtil.parse(phoneNumber)
   const isValidPhoneNumber = phoneUtil.isValidNumber(phnNumber)
-  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.INTERNATIONAL).split(' ').join('')
-
-  // console.log('########### ', phonenUmberFormat)
-
-  // const isValidPhoneNumber = phoneUtil.isValidNumber(phoneUtil.parse(phoneNumber))
+  const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.E164)
+  
 
   if (!isValidPhoneNumber) {
     res.status(400).json({ message: `The 'To' number ${phoneNumber} is not a valid phone number.` })
