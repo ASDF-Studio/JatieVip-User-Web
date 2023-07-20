@@ -1,6 +1,8 @@
 module.exports = {
   primary: {
-    main: '#19A3D1',
+    // main: '#19A3D1',
+    // jatie
+    main: '#d3a708',
     dark: '#000000',
     light: '#FFFFFF',
     transparent: 'rgba(229,229,229, 0.5)',
@@ -26,26 +28,39 @@ module.exports = {
     dark: '#9C6F19',
   },
   text: {
-    black: '#0F0329',
+    // jatie
+    black: '#2b2d42',
     white: '#FFFFFF',
-    grey: 'rgba(127,127,127,1)',
+    // jatie
+    grey: '#80818e',
     disabled: 'rgba(255, 255, 255, 0.5)',
     nest: '#00DCF0',
     hop: '#FF9500',
     blue: '#32A1C7',
     purple: '#9272FD',
+    // jatie
+    yellow:'#d3a708',
     erorr: '#e92346',
   },
   border: {
     blue: 'rgba(50,161,199, 1)',
     grey: 'rgba(245,247,249, 1)',
+    // jatie
+    lightGrey: 'rgba(134, 148, 159, 0.1)',
     lightBlue: 'rgba(25, 163, 209, 0.2)',
+
+    // jatie
+    yellow: '#d3a708',
+    // jatie
+    lightYellow: 'rgba(211, 167, 8, 0.32)',
   },
   accent: {
     white: '#F5F7F9',
     blue: '#19A3D1',
     hop: '#FF9500',
     purple: '#9272FD',
+    // jatie
+    yellow:'#d3a708',
   },
   opacity: {
     100: 'rgba(15, 3, 41, 0.1)',
@@ -76,5 +91,12 @@ module.exports = {
     lightBlue2: 'rgb(213, 236, 244)',
     hover: '#D0F0FC',
     landingBlack: 'rgba(25,27,28,1)',
+
+        // jatie
+
+        purple: '#9381ff',
+        lightPurple: '#eae7ff',
+        lightYellow: '#faf4e1',
+        lightestYellow: 'rgba(211, 167, 8, 0.2)',
   },
 }

@@ -1,7 +1,7 @@
 import { IconButton } from '@mui/material'
 import Link from 'next/link'
 import { FacebookIcon, TikTokIcon, InstagramIcon, YoutubeIcon, SnapChat } from './icons'
-import { Title, Heading } from './landing'
+// import { Title, Heading } from './landing'
 
 type Props = {
   className: string
@@ -15,9 +15,10 @@ export const LoginSideBar = ({ className }: Props) => {
         backgroundPositionX: '100%',
         backgroundRepeat: 'no-repeat',
       }}
-      className={`bg-[url('/assets/images/bg@3x.webp')] h-screen pt-[22px] pl-[28px] relative ${className}`}
+      // className={`bg-[url('/assets/images/bg@3x.webp')] h-screen pt-[22px] pl-[28px] relative ${className}`}
+      className={`bg-[url('/assets/landing/login/login.webp')] h-screen pt-[22px] pl-[28px] relative ${className}`}
     >
-      <img src="/assets/logos/move-white.svg" className="max-w-[184px]" alt="logo" />
+      {/* <img src="/assets/logos/move-white.svg" className="max-w-[184px]" alt="logo" />
       <div className="flex flex-col">
         <div className="flex flex-col mx-auto mt-[29px]">
           <Title className="text-white/80">Move Your Way</Title>
@@ -39,7 +40,8 @@ export const LoginSideBar = ({ className }: Props) => {
             />
           </div>
         </div>
-      </div>
+      </div> */}
+      <img src="/assets/logos/jatieVIP.svg" className="max-w-[142px]" alt="logo" />
       <div className="flex flex-col xl:flex-row gap-4 x:justify-between absolute bottom-0 w-full pr-[108px] mb-[29px]">
         <div className="flex gap-[30px] xl:gap-[40px]">
           <IconButton

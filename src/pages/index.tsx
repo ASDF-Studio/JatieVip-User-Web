@@ -20,18 +20,18 @@ const Landing: NextPage = () => {
   return (
     <LandingLayout inView={inView || inViewFooter} ref={footerRef}>
       <Head>
-        <title>Movefit</title>
+        <title>JatieVIP</title>
       </Head>
-      <LeftBar isBlue={inViewSecondHero} inView={inView || inViewFooter} />
-      <HeroSection />
-      <SecondHero ref={heroRef} />
-      <div ref={ref}>
+      {/* <LeftBar isBlue={inViewSecondHero} inView={inView || inViewFooter} /> */}
+      {/* <HeroSection /> */}
+      {/* <SecondHero ref={heroRef} /> */}
+      {/* <div ref={ref}>
         <ThirdHero />
         <ForthHero />
         <Apple />
         <Reviews />
         <Signup />
-      </div>
+      </div> */}
     </LandingLayout>
   )
 }

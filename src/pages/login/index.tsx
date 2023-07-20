@@ -12,10 +12,11 @@ import { loginSchema } from 'utils/schema'
 import { sessionOptions } from 'lib/session'
 import { withIronSessionSsr } from 'iron-session/next'
 import Head from 'next/head'
+import Step0 from 'ui/login/step0'
 
 const Home: NextPage = (): React.ReactElement => {
   const router = useRouter()
-  const [step, setStep] = useState<LoginSteps>('step1')
+  const [step, setStep] = useState<LoginSteps>('step0')
   const [showError, setShowError] = useState(false)
 
   const verifyCode = async (phoneNumber: string, token: number) => {
@@ -31,10 +32,21 @@ const Home: NextPage = (): React.ReactElement => {
       code: '',
     },
     validationSchema: loginSchema,
-    onSubmit: async ({ phoneNumber, code }) => {
+    // onSubmit: async ({ phoneNumber, code }) => {
+    //   setShowError(false)
+    //   try {
+    //     await verifyCode(`+${phoneNumber}`, Number(code))
+    //     router.replace('/dashboard')
+    //   } catch (e) {
+    //     if (e instanceof AxiosError) {
+    //       setShowError(true)
+    //     }
+    //   }
+    // },
+    onSubmit: () => {
       setShowError(false)
       try {
-        await verifyCode(`+${phoneNumber}`, Number(code))
+        // await verifyCode(`+${phoneNumber}`, Number(code))
         router.replace('/dashboard')
       } catch (e) {
         if (e instanceof AxiosError) {
@@ -58,6 +70,8 @@ const Home: NextPage = (): React.ReactElement => {
 
   const getStepsUI = (step: LoginSteps) => {
     switch (step) {
+      case 'step0':
+        return <Step0 phoneNumber={phoneNumber} handleChangeForm={handleInputChange} onChangeStep={handleChangeStep} />
       case 'step1':
         return <Step1 phoneNumber={phoneNumber} handleChangeForm={handleInputChange} onChangeStep={handleChangeStep} />
       default:
@@ -78,7 +92,7 @@ const Home: NextPage = (): React.ReactElement => {
   return (
     <AuthProvider>
       <Head>
-        <title>Movefit Login</title>
+        <title>Jatie Login</title>
       </Head>
       <MainLayout hiddenDesktop stickyFooter withNavBar={false}>
         <div className="flex justify-between mt-[66px] x:mt-0">

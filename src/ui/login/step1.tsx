@@ -32,13 +32,15 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
   const handleLogin = (e) => {
     e.preventDefault()
 
-    if (isEmpty(phoneNumber)) {
-      setError('Phone number is required')
+    // if (isEmpty(phoneNumber)) {
+    //   setError('Phone number is required')
 
-      return
-    }
+    //   return
+    // }
 
-    recaptchaRef.current.execute()
+    onChangeStep('step2') // jatie
+
+    // recaptchaRef.current.execute()
   }
 
   const onReCAPTCHAChange = async (captchaCode) => {
@@ -78,23 +80,20 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
   return (
     <div className="flex max-w-[520px] mx-auto px-[26px] h-[calc(100vh-67px)] x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
       <div />
-      <div className="w-full x:max-w-[447px]  mx-auto flex-col">
-        <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[51px]">
-          <Typography className="text-primary-brand tracking-[1.5px] leading-normal text-[18px] font-medium uppercase hidden x:block">
-            Move Your Way
-          </Typography>
-          <Typography variant="heading7" className="text-center x:text-left">
-            Login or Signup
+      <div className="w-full x:max-w-[447px] mx-auto flex-col">
+        <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[20px]">
+          <Typography variant="heading7" className="text-center font-rec x:text-left">
+              Login or Signup
           </Typography>
         </div>
         <div className="flex flex-col gap-4">
           <form onSubmit={(e) => handleLogin(e)}>
-            <ReCAPTCHA
+            {/* <ReCAPTCHA
               ref={recaptchaRef}
               size="invisible"
               sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
               onChange={onReCAPTCHAChange}
-            />
+            /> */}
             <div className="flex flex-col gap-4">
               <PhoneInput
                 country={'us'}
@@ -135,7 +134,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
               <Button
                 color="success"
                 type="submit"
-                className="bg-secondary-light-blue shadow-buttonShadow3"
+                className="bg-secondary-light-yellow shadow-secondaryShadow"
                 textClassName="text-white"
                 variant="fill"
                 onClick={handleLogin}
@@ -165,15 +164,15 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
           <Link href="/terms">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
-                Terms of service
+                Terms of Service
               </Typography>
             </a>
           </Link>
           <Typography
-            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1"
             variant="body2"
           >
             •
@@ -181,7 +180,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
           <Link href="/privacy-policy">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
                 Privacy Policy
@@ -189,7 +188,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
             </a>
           </Link>
         </div>
-        <Typography className="leading-[2] text-black" variant="body2">
+        <Typography className="leading-[2] text-text-black font-sans" variant="body2">
           © Move, Inc. All rights reserved.
         </Typography>
       </div>
