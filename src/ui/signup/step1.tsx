@@ -36,7 +36,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
       <div />
       <div className="w-full x:w-[447px] mx-auto flex-col">
         <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[51px]">
-          <Typography variant="heading7" className="text-center x:text-left">
+          <Typography variant="heading7" className="text-center font-rec x:text-left">
             Sign Up
           </Typography>
         </div>
@@ -48,12 +48,12 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
                 placeholder="Enter Phone Number"
                 value={phoneNumber}
                 // onChange={(e) => handleChangeForm('phoneNumber', e.target.value)}
-                className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+                className="rounded-lg font-rec py-[2px] px-3 bg-border-grey font-sans"
               />
 
               <Button
                 color="success"
-                className="bg-secondary-light-blue shadow-buttonShadow3"
+                className="bg-secondary-light-yellow shadow-secondaryShadow font-sans"
                 textClassName="text-white"
                 variant="fill"
                 onClick={handleLogin}
@@ -66,12 +66,15 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
           </form>
           <div className="flex justify-between items-center">
             <div className="w-[40%] h-[1px] bg-[#f5f7f9]" />
-            <Typography className="text-primary-grey">or</Typography>
+            <Typography className="text-primary-grey font-rec">or</Typography>
             <div className="w-[40%] h-[1px] bg-[#f5f7f9]" />
           </div>
           <div className="flex flex-col gap-2.5 x:gap-4">
-            <Typography className="ml-[7px] text-[16px] font-semibold">Already have an account?</Typography>
-            <Button onClick={() => navigateTo('/login')} className="bg-[#e3f2f7]" variant="landingButton">
+            <Typography className="ml-[7px] text-[16px] font-semibold font-rec">Already have an account?</Typography>
+            <Button onClick={() => navigateTo('/login')} 
+              className="bg-fill-lightYellow shadow-secondaryShadow font-sans"
+              textClassName="text-primary-brand"
+              variant="landingButton">
               Login
             </Button>
           </div>
@@ -83,7 +86,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
           <Link href="/terms">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
                 Terms of service
@@ -91,7 +94,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
             </a>
           </Link>
           <Typography
-            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
             variant="body2"
           >
             •
@@ -99,7 +102,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
           <Link href="/privacy-policy">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
                 Privacy Policy
@@ -107,7 +110,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
             </a>
           </Link>
         </div>
-        <Typography className="leading-[2] text-black" variant="body2">
+        <Typography className="leading-[2] text-black font-sans" variant="body2">
           © Move, Inc. All rights reserved.
         </Typography>
       </div>

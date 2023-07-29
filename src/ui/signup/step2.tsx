@@ -39,26 +39,26 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
       <div />
       <div className="w-full x:w-[447px] mx-auto flex-col mt-[36px] x:mt-0">
         <div className="flex justify-center x:justify-start">
-          <Typography variant="heading7" className="text-center x:text-left">
+          <Typography variant="heading7" className="text-center font-rec x:text-left">
             Finish Sign Up
           </Typography>
         </div>
 
         <div className="flex flex-col mt-[44px] gap-5">
           <div className="flex flex-col gap-[9px]">
-            <Typography variant="body2" className="font-semibold">
+            <Typography variant="body2" className="font-semibold font-sans">
               Verification Code
             </Typography>
             <div className="flex flex-col">
-              <Typography className="text-[#86949f] font-semibold" variant="body2">
+              <Typography className="text-[#86949f] font-semibold font-sans" variant="body2">
                 Please enter the verification code
               </Typography>
               <div className="flex">
-                <Typography className="text-[#86949f] font-semibold" variant="body2">
+                <Typography className="text-[#86949f] font-semibold font-sans" variant="body2">
                   that was sent to {`${phoneNumber}`}&nbsp;&nbsp;
                 </Typography>
                 <span onClick={() => onChangeStep('step1')} className="hover:cursor-pointer">
-                  <Typography variant="body2" className=" text-primary-brand font-semibold">
+                  <Typography variant="body2" className=" text-primary-brand font-semibold font-sans">
                     Edit
                   </Typography>
                 </span>
@@ -72,9 +72,9 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
             onClick={handleVerify}
             disabled={code.length !== 6 || loading}
             loading={loading}
-            className="bg-secondary-light-blue rounded-[22px] shadow-secondaryShadow"
-            variant="fill"
+            className="bg-secondary-light-yellow shadow-secondaryShadow font-sans"
             textClassName="text-white"
+            variant="fill"
           >
             Next
           </Button>
@@ -85,7 +85,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
           <Link href="/terms">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
                 Terms of service
@@ -93,7 +93,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
             </a>
           </Link>
           <Typography
-            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
             variant="body2"
           >
             •
@@ -101,7 +101,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
           <Link href="/privacy-policy">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
                 Privacy Policy
@@ -109,7 +109,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
             </a>
           </Link>
         </div>
-        <Typography className="leading-[2] text-black" variant="body2">
+        <Typography className="leading-[2] text-black font-sans" variant="body2">
           © Move, Inc. All rights reserved.
         </Typography>
       </div>

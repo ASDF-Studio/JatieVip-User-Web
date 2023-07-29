@@ -31,26 +31,26 @@ export const BoxSelect: FC<Props> = ({ onChange = undefined, data, classname = '
             <div
               key={index}
               onClick={() => onChange(data[index] as ISelectedProduct)}
-              className={`h-[130px] w-full rounded-[24px] flex gap-[1.188rem] items-center pl-[2.125rem] hover:cursor-pointer ${[
-                weight === selected?.weight && 'border-2 border-border-blue shadow-boxSelect',
+              className={`h-[130px] w-full rounded-lg flex gap-[1.188rem] items-center pl-[2.125rem] hover:cursor-pointer ${[
+                weight === selected?.weight && 'border-2 border-border-yellow shadow-boxSelect',
                 classname,
               ].join(' ')}`}
             >
               <Circle checked={weight === selected?.weight} />
               <div className="flex flex-col gap-py">
-                <Typography variant="body4">{title}</Typography>
-                <Button loading={false} disabled className="w-full h-[25px] text-[#C648C4] bg-[#EAF5F9]">
+                <Typography variant="body4" className='font-sans'>{title}</Typography>
+                {/* <Button loading={false} disabled className="w-full h-[25px] text-[#9381FF] bg-[#EAF5F9]">
                   <Typography className="text-[12px]" variant="body4">
                     {promo}
                   </Typography>
-                </Button>
+                </Button> */}
 
-                <div className="flex flex-col">
+                <div className="flex flex-row gap-1">
                   <Typography className="text-fill-grey leading-normal" variant="body4">
                     {value}
                   </Typography>
                   {discountValue && (
-                    <Typography className="text-fill-grey/70 text-[13px] font-normal -tracking-[.5px]">
+                    <Typography className="text-text-yellow font-sans text-[13px] font-normal -tracking-[.5px]">
                       {discountValue}
                     </Typography>
                   )}

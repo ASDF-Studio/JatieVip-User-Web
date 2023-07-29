@@ -125,10 +125,10 @@ module.exports = {
           landingBlack: colors.fill.landingBlack,
 
           // jatie all
-          purple: colors.fill.purple,
           lightPurple: colors.fill.lightPurple,
           lightYellow: colors.fill.lightYellow,
           lightestYellow: colors.fill.lightestYellow,
+          purple: colors.fill.purple,
         },
         accent: {
           white: colors.accent.white,

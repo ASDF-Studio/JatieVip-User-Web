@@ -91,12 +91,10 @@ module.exports = {
     lightBlue2: 'rgb(213, 236, 244)',
     hover: '#D0F0FC',
     landingBlack: 'rgba(25,27,28,1)',
-
-        // jatie
-
-        purple: '#9381ff',
-        lightPurple: '#eae7ff',
-        lightYellow: '#faf4e1',
-        lightestYellow: 'rgba(211, 167, 8, 0.2)',
+    // jatie
+    lightPurple: '#eae7ff',
+    lightYellow: '#FAF4E1',
+    lightestYellow: 'rgba(211, 167, 8, 0.2)',
+    purple: "#9381FF"
   },
 }

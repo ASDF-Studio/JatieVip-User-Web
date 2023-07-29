@@ -49,7 +49,7 @@ export const BasicSelect: React.FC<Props> = ({ value, onChange, items = [], name
     <Select
       name={name}
       IconComponent={sortIcon}
-      className={`w-full rounded-[22px] bg-border-grey  hover:cursor-pointer ${
+      className={`w-full BasicSelect bg-border-grey  hover:cursor-pointer ${
         error ? 'border-[#e92346]' : value && 'border-primary-brand'
       }`}
       style={{

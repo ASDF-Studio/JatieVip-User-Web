@@ -59,7 +59,7 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
       <div />
       <div className="w-full x:w-[447px] mx-auto flex-col">
         <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[94px]">
-          <Typography variant="heading7" className="text-center x:text-left">
+          <Typography variant="heading7" className="text-center font-rec x:text-left">
             Set up your Username
           </Typography>
         </div>
@@ -70,19 +70,19 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
               formik.submitForm()
             }}
           >
-            <div className="flex flex-col gap-4">
+            <div className="flex font-rec flex-col gap-4">
               <Input
                 focus
-                placeholder="Username"
+                placeholder="@Username"
                 name="username"
                 value={username}
                 onChange={handleInputChange}
-                className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+                className="rounded-lg py-[2px] px-3 bg-border-grey font-sans"
                 status={errors.username && 'error'}
                 helperText={errors.username}
               />
-              <div className="max-w-[380px]">
-                <Typography className="text-[#86949f] font-semibold" variant="body2">
+              <div className="max-w-[460px] pb-6 pt-2">
+                <Typography className="text-[#86949f] font-semibold font-sans" variant="body2">
                   By continuing you accept our{' '}
                   <Link href="/privacy-policy">
                     <a className="underline">Privacy Policy</a>
@@ -96,7 +96,7 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
 
               <Button
                 color="success"
-                className="bg-secondary-light-blue shadow-buttonShadow3"
+                className="bg-secondary-light-yellow shadow-secondaryShadow font-sans"
                 textClassName="text-white"
                 variant="fill"
                 type="submit"

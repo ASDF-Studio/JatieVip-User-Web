@@ -13,6 +13,7 @@ import { sessionOptions } from 'lib/session'
 import { withIronSessionSsr } from 'iron-session/next'
 import Head from 'next/head'
 import Step0 from 'ui/login/step0'
+// import { Step1, Step2, Step3, Step4 } from 'ui/signup'
 
 const Home: NextPage = (): React.ReactElement => {
   const router = useRouter()

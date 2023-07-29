@@ -64,7 +64,7 @@ const Step2: React.FC<Props> = ({
           <div className="flex justify-center x:justify-start">
           <Typography variant="heading7" className="text-center font-rec x:text-left">
               Verify Login
-            </Typography>
+          </Typography>
           </div>
 
           <div className="flex flex-col mt-[44px] gap-5">

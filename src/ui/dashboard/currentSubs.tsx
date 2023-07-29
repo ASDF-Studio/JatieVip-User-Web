@@ -57,7 +57,7 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
     <div className={`${className}`}>
       <div className="flex flex-col gap-[29px] sm:gap-[63px]">
         <Hello />
-        <Typography variant="heading3" className="text-center sm:text-left">
+        <Typography variant="heading3" className="text-center sm:text-left font-rec">
           Your Plan
         </Typography>
         

@@ -32,9 +32,9 @@ export const Button: React.FC<ButtonProperties> = (properties) => {
   } = properties
 
   const styles = {
-    root: 'rounded-[22px] py-2 box-border',
-    ghost: 'border-border-lightBlue border border-solid bg-white hover:hoverShadow hover:border-[#19a3d1]',
-    fill: 'bg-secondary-light-blue rounded-lg hover:shadow-hoverShadow active:bg-primary-brand',
+    root: 'rounded-lg py-2 box-border',
+    ghost: 'border-border-lightYellow border border-solid bg-white hover:hoverShadow hover:border-[#D3A708]',
+    fill: 'bg-secondary-light-yellow rounded-lg hover:shadow-hoverShadow active:bg-primary-brand',
     text: 'bg-transparent active:bg-white w-fit py-0 px-0',
     secondry: 'rounded-[22px] hover:bg-fill-hover bg-text-blue/20 active:bg-text-blue/20',
     landingButton: 'rounded-[22px]',

@@ -40,11 +40,11 @@ const Home: NextPage = ({ user }: Props) => {
         })
       }
     } catch (e) {
-      if (e instanceof StripeError) {
-        if (e.statusCode === 401) {
-          router.push('/login')
-        }
-      }
+      // if (e instanceof StripeError) {
+      //   if (e.statusCode === 401) {
+      //     router.push('/login')
+      //   }
+      // }
     } finally {
       setLoading(false)
     }

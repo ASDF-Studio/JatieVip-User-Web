@@ -50,7 +50,7 @@ export const CustomDatePicker: React.FC<Props> = ({ date = '', onChange, error =
         disableFuture
         renderInput={({ inputRef, inputProps, InputProps }) => (
           <div
-            className={`rounded-[22px] bg-border-grey flex items-center px-6 w-full justify-between relative border ${
+            className={`rounded-lg font-rec bg-border-grey flex items-center px-6 w-full justify-between relative border ${
               error ? 'border-[#e92346]' : date !== '' ? 'border-primary-brand' : ' border-[rgba(127,127,127, 0.1)]'
             }`}
           >
