@@ -9,6 +9,7 @@ import dayjs from 'dayjs'
 import { useRouter } from 'next/router'
 import { builtinDecode, getDimenstionSquare, imageToWebp, resize } from 'utils/image'
 import { arrayBufferToBase64 } from 'utils/helper'
+import { countries } from 'constants'
 
 type FormValues = {
   firstName: string
@@ -116,13 +117,13 @@ export const Profile = () => {
   return (
     <div className="max-w-[400px] mx-auto mt-[1.938rem] mb-[3.25rem] flex flex-col">
       <div className="text-center">
-        <Typography variant="heading1">Your profile</Typography>
+        <Typography variant="heading1" className='font-rec'>Your profile</Typography>
       </div>
       <div className="flex gap-[19px] items-center mt-[1.875rem]">
         <ProfilePicture url={imageURL} />
 
         <div className="flex flex-col gap-1.5 w-full">
-          <Typography variant="bodyBold">Profile Picture</Typography>
+          <Typography variant="bodyBold" className='font-sans'>Profile Picture</Typography>
           <input className="hidden" type="file" accept="image/*" ref={inputRef} onChange={() => handleImageChange()} />
           <div className="flex gap-2.5 w-full">
             <Button
@@ -131,8 +132,8 @@ export const Profile = () => {
               }}
               variant="secondry"
               disableRipple
-              className="max-w-[120px] w-full"
-              textClassName="text-border-blue"
+              className="max-w-[120px] w-full font-sans"
+              textClassName="text-border-yellow"
             >
               Replace
             </Button>
@@ -149,8 +150,8 @@ export const Profile = () => {
                 variant="ghost"
                 disableRipple
                 loading={remLoading}
-                className="max-w-[120px] w-full"
-                textClassName="text-border-blue"
+                className="max-w-[120px] w-full font-sans"
+                textClassName="text-border-yellow"
               >
                 Remove
               </Button>
@@ -166,14 +167,14 @@ export const Profile = () => {
             name="phoneNumber"
             readOnly
             label="Phone"
-            className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+            className="rounded-lg py-[2px] px-3 bg-border-grey font-sans"
           />
-          <Typography className="text-primary-grey" variant="body2">
+          <Typography className="text-primary-grey font-sans" variant="body2">
             You use this phone number to login to your account
           </Typography>
         </div>
         <div className="flex flex-col gap-5">
-          <Typography variant="subheadBold" className="text-primary-grey">
+          <Typography variant="subheadBold" className="text-primary-grey font-sans">
             Basics
           </Typography>
           <Input
@@ -183,7 +184,7 @@ export const Profile = () => {
             status={touched.firstName && errors.firstName ? 'error' : 'primary'}
             value={firstName}
             onChange={handleInputChange}
-            className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+            className="rounded-lg py-[2px] px-3 bg-border-grey font-sans"
           />
           <Input
             helperText={touched.lastName && errors.lastName}
@@ -192,7 +193,7 @@ export const Profile = () => {
             name="lastName"
             placeholder="Last Name"
             onChange={handleInputChange}
-            className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+            className="rounded-lg py-[2px] px-3 bg-border-grey font-sans"
           />
           <Input
             helperText={touched.email && errors.email}
@@ -201,7 +202,7 @@ export const Profile = () => {
             name="email"
             placeholder="Email"
             onChange={handleInputChange}
-            className="rounded-[22px] py-[2px] px-3 bg-border-grey"
+            className="rounded-lg py-[2px] px-3 bg-border-grey font-sans"
           />
           <div className="flex gap-5 justify-between">
             <div className="max-w-[11.875rem]">
@@ -218,8 +219,30 @@ export const Profile = () => {
               <BasicSelect value={gender} name="gender" items={items} onChange={(e) => handleInputChange(e)} />
             </div>
           </div>
+          <div className="w-full">
+            <BasicSelect
+              error={touched.gender && errors.gender}
+              value={gender}
+              name="Country"
+              items={countries}
+              onChange={(e) => {
+                setFieldTouched('gender', true)
+                handleInputChange(e)
+              }}
+            />
+          </div>
+          <Button
+            loading={loading}
+            disabled={loading}
+            variant="fill"
+            onClick={formik.submitForm}
+            textClassName="text-white"
+            disableRipple
+          >
+            Save
+          </Button>
         </div>
-        <div className="flex flex-col gap-5 mt-[60px]">
+        {/* <div className="flex flex-col gap-5 mt-[60px]">
           <Typography variant="subheadBold" className="text-primary-grey">
             Profile Type
           </Typography>
@@ -257,7 +280,7 @@ export const Profile = () => {
           >
             Save
           </Button>
-        </div>
+        </div> */}
       </div>
     </div>
   )

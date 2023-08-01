@@ -13,15 +13,15 @@ export const History: FC<Props> = ({ date = null, amount = 0, url = '' }): React
   return (
     <div className="w-full flex justify-between items-center">
       <div className="flex flex-col">
-        <Typography variant="bodyBold">{dayjs.unix(date).format('MMMM DD, YYYY')}</Typography>
-        <Typography variant="bodyBold" className="text-primary-grey">
+        <Typography variant="bodyBold" className='font-sans'>{dayjs.unix(date).format('MMMM DD, YYYY')}</Typography>
+        <Typography variant="bodyBold" className="text-primary-grey font-sans">
           {`Total including tax $${(amount / 100).toFixed(2)}`}
         </Typography>
       </div>
       <Button
         disableRipple
         variant="text"
-        className="hover:underline underline-offset-1"
+        className="hover:underline underline-offset-1 font-sans"
         onClick={() => {
           window.open(url, '_blank')
         }}

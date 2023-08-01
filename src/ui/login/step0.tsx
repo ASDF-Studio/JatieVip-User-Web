@@ -1,80 +1,23 @@
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable react/jsx-curly-brace-presence */
 import { Button } from 'components'
-import React, { Dispatch, useRef, useState } from 'react'
+import React, { Dispatch, useState } from 'react'
 import { Typography } from '@mui/material'
 import { LoginSteps } from 'types'
-import { isEmpty } from 'lodash'
-import { useAuth } from 'Contexts/Auth'
 import Link from 'next/link'
-import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/material.css'
-import { AxiosError } from 'axios'
-import ReCAPTCHA from 'react-google-recaptcha'
-
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const phoneUtil = require('google-libphonenumber').PhoneNumberUtil.getInstance()
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const PNF = require('google-libphonenumber').PhoneNumberFormat
 
 type Props = {
   onChangeStep: Dispatch<LoginSteps>
-  handleChangeForm: (event: React.ChangeEvent<HTMLInputElement>) => void
-  phoneNumber: string
 }
 
-const Step0: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber }): React.ReactElement => {
-  const [error, setError] = useState<string>(null)
+const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false)
-  const { sendCode } = useAuth()
-  const recaptchaRef = useRef<ReCAPTCHA | null>(null)
 
   const handleLogin = (e) => {
     e.preventDefault()
 
-    // if (isEmpty(phoneNumber)) {
-    //   setError('Phone number is required')
-
-    //   return
-    // }
-
     onChangeStep('step1') // jatie
-
-    // recaptchaRef.current.execute()
-  }
-
-  const onReCAPTCHAChange = async (captchaCode) => {
-    if (!captchaCode) {
-      return
-    }
-
-    try {
-      setLoading(true)
-      await sendCode(`+${phoneNumber}`, captchaCode)
-      onChangeStep('step2')
-    } catch (err) {
-      if (err instanceof AxiosError) {
-        setError(err.response.data.message)
-      }
-    } finally {
-      recaptchaRef.current.reset()
-      setLoading(false)
-    }
-  }
-
-  // eslint-disable-next-line consistent-return
-  const phoneFormat = (number) => {
-    try {
-      const phnNumber = phoneUtil.parse(`+${number}`)
-      const phoneNumberFormat = phoneUtil.format(phnNumber, PNF.E164).slice(1)
-
-      return phoneNumberFormat
-    } catch (error) {
-      console.log(error)
-      if (error) {
-        return number
-      }
-    }
   }
 
   return (
@@ -88,12 +31,6 @@ const Step0: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
         </div>
         <div className="flex flex-col gap-4">
           <form onSubmit={(e) => handleLogin(e)}>
-            {/* <ReCAPTCHA
-              ref={recaptchaRef}
-              size="invisible"
-              sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
-              onChange={onReCAPTCHAChange}
-            /> */}
             <div className="flex flex-col gap-4">
 
               <Button

@@ -4,8 +4,11 @@ import { useInView } from 'react-intersection-observer'
 import Head from 'next/head'
 import { Reviews } from 'ui/landing/reviews'
 import { Signup } from 'ui/landing/signup'
-import Home from './dashboard'
+// import Home from './dashboard'
 import { CurrentSub } from 'ui/dashboard'
+import ManageSubs from 'ui/dashboard/manageSubscribe'
+import { Profile } from 'ui/account'
+import Home from './login'
 
 const Landing: NextPage = () => {
   const { ref, inView } = useInView({
@@ -34,8 +37,11 @@ const Landing: NextPage = () => {
         <Reviews />
         <Signup />
       </div> */}
-
+      {/* <Profile/> */}
+      {/* <ManageSubs/> */}
+      {/* <Home/> */}
       <Home/>
+
     </LandingLayout>
   )
 }

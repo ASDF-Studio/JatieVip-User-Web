@@ -32,15 +32,15 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
   const handleLogin = (e) => {
     e.preventDefault()
 
-    // if (isEmpty(phoneNumber)) {
-    //   setError('Phone number is required')
+    if (isEmpty(phoneNumber)) {
+      setError('Phone number is required')
 
-    //   return
-    // }
+      return
+    }
 
-    onChangeStep('step2') // jatie
+    // onChangeStep('step2') // jatie
 
-    // recaptchaRef.current.execute()
+    recaptchaRef.current.execute()
   }
 
   const onReCAPTCHAChange = async (captchaCode) => {
@@ -88,12 +88,12 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
         </div>
         <div className="flex flex-col gap-4">
           <form onSubmit={(e) => handleLogin(e)}>
-            {/* <ReCAPTCHA
+            <ReCAPTCHA
               ref={recaptchaRef}
               size="invisible"
               sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
               onChange={onReCAPTCHAChange}
-            /> */}
+            />
             <div className="flex flex-col gap-4">
               <PhoneInput
                 country={'us'}
@@ -122,7 +122,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
                 }}
                 searchClass="bg-black font-medium"
                 dropdownClass="text-[14px]"
-                inputClass="rounded-[22px] py-[9px]  bg-border-grey text-[14px] w-full font-medium hover:border-primary-transparent bg-border-grey focus:border-primary-transparent border-primary-transparent focus:shadow-none"
+                inputClass="rounded-lg py-[9px]  bg-border-grey text-[14px] w-full font-medium hover:border-primary-transparent bg-border-grey focus:border-primary-transparent border-primary-transparent focus:shadow-none"
               />
 
               {error && (

@@ -50,9 +50,9 @@ export const Billing: React.FC<Props> = ({
   return (
     <div className="w-full  sm:w-full flex flex-col items-center sm:items-start sm:flex-row sm:justify-between gap-[40px]  sm:gap-[3.938rem]">
       <div className="max-w-[380px] w-full sm:max-w-[490px] flex flex-col gap-[15px] order-3 sm:order-1">
-        <Typography variant="heading3">Billing History</Typography>
+        <Typography variant="heading3" className='font-rec'>Billing History</Typography>
         <div className="flex flex-col gap-2.5">
-          <Typography className="text-primary-grey text-[16px] font-medium">
+          <Typography className="text-primary-grey text-[16px] font-medium font-sans">
             You can view and download all your previous invoices here. If you’ve just made a payment, it may take a few
             hours for it to appear.
           </Typography>

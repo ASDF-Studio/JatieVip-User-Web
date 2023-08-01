@@ -77,7 +77,7 @@ export const Input: React.FC<InputProperties> = (properties) => {
 
       {label && (
         <StyledFormHelperText>
-          <Typography variant="subheadBold" className="text-primary-grey">
+          <Typography variant="subheadBold" className="text-primary-grey font-sans">
             {label}
           </Typography>
         </StyledFormHelperText>

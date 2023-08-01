@@ -33,21 +33,10 @@ const Home: NextPage = (): React.ReactElement => {
       code: '',
     },
     validationSchema: loginSchema,
-    // onSubmit: async ({ phoneNumber, code }) => {
-    //   setShowError(false)
-    //   try {
-    //     await verifyCode(`+${phoneNumber}`, Number(code))
-    //     router.replace('/dashboard')
-    //   } catch (e) {
-    //     if (e instanceof AxiosError) {
-    //       setShowError(true)
-    //     }
-    //   }
-    // },
-    onSubmit: () => {
+    onSubmit: async ({ phoneNumber, code }) => {
       setShowError(false)
       try {
-        // await verifyCode(`+${phoneNumber}`, Number(code))
+        await verifyCode(`+${phoneNumber}`, Number(code))
         router.replace('/dashboard')
       } catch (e) {
         if (e instanceof AxiosError) {

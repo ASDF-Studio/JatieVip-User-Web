@@ -13,9 +13,9 @@ type Props = {
 export const LandingLayout: FC<Props> = React.forwardRef(({ children, inView, dark = false }, ref) => {
   return (
     <div className="flex flex-col relative">
-      <LandingHeader inView={inView} dark={dark} />
+      {/* <LandingHeader inView={inView} dark={dark} /> */}
       {children}
-      <LandingFooter ref={ref} />
+      {/* <LandingFooter ref={ref} /> */}
     </div>
   )
 })

@@ -36,7 +36,7 @@ export const Button: React.FC<ButtonProperties> = (properties) => {
     ghost: 'border-border-lightYellow border border-solid bg-white hover:hoverShadow hover:border-[#D3A708]',
     fill: 'bg-secondary-light-yellow rounded-lg hover:shadow-hoverShadow active:bg-primary-brand',
     text: 'bg-transparent active:bg-white w-fit py-0 px-0',
-    secondry: 'rounded-[22px] hover:bg-fill-hover bg-text-blue/20 active:bg-text-blue/20',
+    secondry: 'rounded-[22px] hover:bg-fill-hover bg-text-yellow/20 active:bg-text-yellow/20',
     landingButton: 'rounded-[22px]',
     error: 'bg-[#e92346] rounded-[22px]  active:bg-[#e92346]',
   }

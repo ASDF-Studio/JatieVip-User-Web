@@ -167,7 +167,7 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
     <div className={`${className}`}>
       <div className="flex flex-col gap-[29px] sm:gap-[63px]">
         <Hello />
-        <Typography variant="heading3" className="text-center sm:text-left">
+        <Typography variant="heading3" className="text-center sm:text-left font-rec">
           Manage Plan
         </Typography>
       </div>
@@ -187,7 +187,7 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
         />
         <div className="flex flex-col gap-[15px] sm:gap-[13px] items-center">
           <Button
-            className="w-full max-w-[360px] sm:max-w-[29.063rem]"
+            className="w-full max-w-[360px] sm:max-w-[29.063rem] font-sans"
             variant="fill"
             textClassName="text-white"
             onClick={() => {
@@ -207,10 +207,10 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
           >
             {currentSubs.cancel_at ? 'Reactivate' : isUpgrade ? 'Upgrade' : 'Downgrade'}
           </Button>
-          <Typography variant="bodyBold" className="text-fill-grey text-center max-w-[290px] sm:max-w-full">
+          <Typography variant="bodyBold" className="text-fill-grey text-center font-sans max-w-[290px] sm:max-w-full">
             All transactions are secure and encrypted by{' '}
             <span
-              className="text-border-blue hover:cursor-pointer"
+              className="text-border-yellow over:cursor-pointer"
               onClick={() => {
                 window.open('https://stripe.com/', '_blank')
               }}

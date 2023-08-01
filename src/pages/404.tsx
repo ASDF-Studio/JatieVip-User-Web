@@ -12,15 +12,15 @@ const FourOhFour = () => {
       <div className="h-[66px] flex justify-center items-center border-b border-b-[#f5f7f9]">
         <Link href="/landing">
           <a>
-            <img src="/assets/logos/logo.svg" alt="move logo" className="max-w-[122px]" />
+            <img src="/assets/logos/jatieVIP2.svg" alt="move logo" className="max-w-[122px]" />
           </a>
         </Link>
       </div>
       <div className="flex flex-col justify-center grow items-center gap-[26px] mb-[134px]">
-        <CloudExclamtionIcon className="w-[133px] h-[105px]" fill="#879297" />
+        <CloudExclamtionIcon className="w-[133px] h-[105px]" fill="#d3a708" />
         <div className="flex flex-col gap-[5px] items-center">
           <Typography className="text-[80px] font-semibold leading-[1.2]">404</Typography>
-          <Typography className="text-[22px] font-semibold leading-normal max-w-[280px] text-center">
+          <Typography className="text-[22px] font-semibold leading-normal max-w-[280px] text-center font-sans">
             The page you were looking for does not exist
           </Typography>
         </div>
