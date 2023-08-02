@@ -68,24 +68,34 @@ export const Footer: FC<Props> = ({ classNames, sticky, hidden }): React.ReactEl
         <div className="flex gap-2">
           <Link href="/terms">
             <a>
-              <Typography variant="body2" className="leading-[2]  underline-offset-1 hover:underline">
-                Terms of Service
+              <Typography variant="body2" className="leading-[2]  underline-offset-1 hover:underline font-sans">
+                Terms of Use
               </Typography>
             </a>
           </Link>
-          <Typography variant="body2" className="leading-[2]  underline-offset-1 hover:underline">
+          <Typography variant="body2" className="leading-[2]  underline-offset-1 hover:underline font-sans">
             •
           </Typography>
           <Link href="/privacy-policy">
             <a>
-              <Typography variant="body2" className="leading-[2]   underline-offset-1 hover:underline">
+              <Typography variant="body2" className="leading-[2]   underline-offset-1 hover:underline font-sans">
                 Privacy Policy
               </Typography>
             </a>
           </Link>
         </div>
+        {/* <Typography variant="body2" className="leading-[2]  underline-offset-1 hover:underline">
+            •
+          </Typography> */}
+          <Link href="/giveaway-terms">
+            <a>
+              <Typography variant="body2" className="leading-[2]   underline-offset-1 hover:underline font-sans">
+              Giveaway Terms & Conditions
+              </Typography>
+            </a>
+          </Link>
 
-        <Typography variant="body2" className="leading-[2]">
+        <Typography variant="body2" className="leading-[2] font-sans">
           © Move, Inc. All rights reserved.
         </Typography>
       </div>

@@ -58,7 +58,7 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
       <div className="hover:cursor-pointer" onClick={() => navigateTo('/dashboard')}>
         {/* <img className="h-[35px] w-[121px]" src="/assets/logos/logo.svg" alt="move logo" /> */}
         {/* jatie */}
-        <img className="h-[65px] w-[121px]" src="/assets/logos/jatieVIP2.svg" alt="move logo" />
+        <img className="h-[35px] w-[121px]" src="/assets/logos/jatieVIP3.svg" alt="move logo" />
       </div>
 
       {withNavBar && (

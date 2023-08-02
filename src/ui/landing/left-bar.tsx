@@ -17,14 +17,14 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
         <Link href="/">
           <a>
             <img
-              src={inView ? '/assets/logos/logo.svg' : '/assets/logos/move-white.svg'}
+              src={inView ? '/assets/logos/jatieVIP3.svg' : '/assets/logos/jatieVIP3.svg'}
               className="max-w-[171px]"
               alt=""
             />
           </a>
         </Link>
 
-        <div className=" flex-col gap-5 mt-[25px] hidden h700:flex">
+        {/* <div className=" flex-col gap-5 mt-[25px] hidden h700:flex">
           <div className="flex flex-col gap-2.5">
             <Link href="/">
               <a>
@@ -87,7 +87,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
               </Typography>
             </a>
           </Link>
-        </div>
+        </div> */}
       </div>
       <div>
         <div className="flex flex-col gap-5 mt-[25px] ">
@@ -202,13 +202,13 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
                   variant="body2"
                   className={`${
                     inView ? 'leading-[2] text-black' : 'leading-[2] text-white'
-                  } underline-offset-1 hover:underline`}
+                  } underline-offset-1 hover:underline font-sans`}
                 >
-                  Terms of Service
+                  Terms of Use
                 </Typography>
               </a>
             </Link>
-            <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'}`}>
+            <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'} font-sans`}>
               •
             </Typography>
             <Link href="/privacy-policy">
@@ -217,15 +217,30 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
                   variant="body2"
                   className={`${
                     inView ? 'leading-[2] text-black' : 'leading-[2] text-white'
-                  } underline-offset-1 hover:underline`}
+                  } underline-offset-1 hover:underline font-sans`}
                 >
                   Privacy Policy
                 </Typography>
               </a>
             </Link>
+            {/* <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'} font-sans`}>
+              •
+            </Typography> */}
           </div>
+          <Link href="/giveaway-terms">
+              <a>
+                <Typography
+                  variant="body2"
+                  className={`${
+                    inView ? 'leading-[2] text-black' : 'leading-[2] text-white'
+                  } underline-offset-1 hover:underline font-sans`}
+                >
+                  Giveaway Terms & Conditions
+                </Typography>
+              </a>
+            </Link>
 
-          <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'}`}>
+          <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'} font-sans`}>
             © Move, Inc. All rights reserved.
           </Typography>
         </div>

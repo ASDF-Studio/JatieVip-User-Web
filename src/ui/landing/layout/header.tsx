@@ -28,15 +28,15 @@ export const LandingHeader = ({ inView, dark }) => {
     <div
       className={`fixed h-[60px] w-full border-b ${
         showMenu ? 'border-white/30' : inView ? 'border-[#19a3d1]/30' : 'border-white/30'
-      } z-20 flex items-center justify-between pl-5 pr-[26px] xl:hidden  backdrop-blur-[22px] ${
-        showMenu ? 'bg-white' : inView ? 'bg-[#64edff]/20' : ''
+      } z-20 flex items-center justify-between pl-5 pr-[26px] xl:hidden backdrop-blur-[22px] ${
+        showMenu ? 'bg-white' : inView ? 'bg-[#D3A708]/20' : 'hidden'
       }`}
     >
       <Link href="/">
         <a onClick={() => setShowMenu(false)}>
           <img
             src={
-              showMenu ? '/assets/logos/logo.svg' : inView ? '/assets/logos/logo.svg' : '/assets/logos/move-white.svg'
+              showMenu ? '/assets/logos/jatieVIP3.svg' : inView ? '/assets/logos/jatieVIP3.svg' : '/assets/logos/jatieVIP3.svg'
             }
             alt="move logo"
             className="max-w-[122px]"
@@ -74,7 +74,7 @@ export const LandingHeader = ({ inView, dark }) => {
         className="w-full fixed flex flex-col  bg-white  top-[60px]  overflow-y-scroll z-50"
       >
         <div className="max-w-[420px] mx-auto w-full px-[30px] pb-[24px]">
-          <div className="flex flex-col gap-5 mt-[25px] items-center">
+          {/* <div className="flex flex-col gap-5 mt-[25px] items-center">
             <div className="flex flex-col gap-2.5 items-center">
               <Link href="/">
                 <a
@@ -144,7 +144,7 @@ export const LandingHeader = ({ inView, dark }) => {
                 </Typography>
               </a>
             </Link>
-          </div>
+          </div> */}
 
           <div className="flex flex-col gap-5 5xl:mt[220px] mt-[113px]">
             <Link href="/login">
@@ -253,24 +253,34 @@ export const LandingHeader = ({ inView, dark }) => {
             <div className="flex gap-2 justify-center items-center">
               <Link href="/terms">
                 <a>
-                  <Typography variant="body2" className="leading-[2] text-black text-center">
-                    Terms of Service
+                  <Typography variant="body2" className="leading-[2] text-black text-center font-sans">
+                    Terms of Use
                   </Typography>
                 </a>
               </Link>
-              <Typography variant="body2" className="leading-[2] text-black text-center">
+              <Typography variant="body2" className="leading-[2] text-black text-center font-sans">
                 •
               </Typography>
               <Link href="/privacy-policy">
                 <a>
-                  <Typography variant="body2" className="leading-[2] text-black text-center">
+                  <Typography variant="body2" className="leading-[2] text-black text-center font-sans">
                     Privacy Policy
                   </Typography>
                 </a>
               </Link>
+              {/* <Typography variant="body2" className="leading-[2] text-black text-center font-sans">
+                •
+              </Typography> */}
             </div>
+            <Link href="/giveaway-terms">
+                <a>
+                  <Typography variant="body2" className="leading-[2] text-black text-center font-sans">
+                    Giveaway Terms & Conditions
+                  </Typography>
+                </a>
+              </Link>
 
-            <Typography variant="body2" className=" text-black leading-[2] text-center">
+            <Typography variant="body2" className=" text-black leading-[2] text-center font-sans">
               © Move, Inc. All rights reserved.
             </Typography>
           </div>

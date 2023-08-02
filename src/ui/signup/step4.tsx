@@ -114,7 +114,7 @@ const Step4: React.FC = (): React.ReactElement => {
 
 
   return (
-    <div className="flex max-w-[520px] h-screen overflow-y-auto mx-auto px-[26px] x:px-[28px] w-full flex-col gap-[107px] justify-between pb-[28px] relative">
+    <div className="flex max-w-[520px] h-screen overflow-y-auto mx-auto px-[26px] pt-20 x:pt-0 x:px-[28px] w-full flex-col gap-[107px] justify-between pb-[28px] relative">
       <div className="w-full x:w-[447px] mx-auto flex-col">
         <div className="flex mt-[28px] x:mt-[110px] flex-col gap-[12px] mb-[28px] x:mb-[50.5px]">
           <Typography variant="heading7" className="text-center font-rec x:text-left">
@@ -278,8 +278,8 @@ const Step4: React.FC = (): React.ReactElement => {
         <div className="flex items-center gap-3">
           <Link href="/terms">
             <a>
-              <Typography className="leading-[1.88] font-semibold text-black" variant="body2">
-                Terms of service
+              <Typography className="leading-[1.88] font-semibold text-black font-sans" variant="body2">
+                Terms of Use
               </Typography>
             </a>
           </Link>
@@ -288,13 +288,29 @@ const Step4: React.FC = (): React.ReactElement => {
           </Typography>
           <Link href="/privacy-policy">
             <a>
-              <Typography className="leading-[1.88] font-semibold text-black" variant="body2">
+              <Typography className="leading-[1.88] font-semibold text-black font-sans" variant="body2">
                 Privacy Policy
               </Typography>
             </a>
           </Link>
+          <Typography
+          className="leading-[1.88] font-semibold text-black"
+            variant="body2"
+          >
+            •
+          </Typography>
+          <Link href="/giveaway-terms">
+            <a>
+              <Typography
+                className="leading-[1.88] font-semibold text-black font-sans"
+                variant="body2"
+              >
+                Giveaway Terms & Conditions
+              </Typography>
+            </a>
+          </Link>
         </div>
-        <Typography className="leading-[2] text-black" variant="body2">
+        <Typography className="leading-[2] text-black font-sansy" variant="body2">
           © Move, Inc. All rights reserved.
         </Typography>
       </div>

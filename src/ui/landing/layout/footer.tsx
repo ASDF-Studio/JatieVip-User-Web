@@ -159,35 +159,45 @@ export const LandingFooter = React.forwardRef((props, ref) => {
         </div>
         <div className="flex flex-col items-center gap-5 x:gap-0 mt-[50px] order-6 x:mt-[116px]">
           <img src="/assets/logos/move-white.svg" alt="move logo white" className="max-w-[174px]" />
-          <Typography className="leading-[2] text-white x:mt-[25px]" variant="body2">
+          <Typography className="leading-[2] text-white x:mt-[25px] font-sans" variant="body2">
             © Move, Inc. All rights reserved.
           </Typography>
           <div className="flex items-center flex-col sm:flex-row sm:gap-3 x:mt-[10px]">
             <div className="flex gap-3">
               <Link href="/terms">
                 <a>
-                  <Typography className="leading-[2] text-white underline-offset-1 hover:underline" variant="body2">
-                    Terms of service
+                  <Typography className="leading-[2] text-white underline-offset-1 hover:underline font-sans" variant="body2">
+                    Terms of Use
                   </Typography>
                 </a>
               </Link>
-              <Typography className="leading-[2] text-white" variant="body2">
+              <Typography className="leading-[2] text-white font-sans" variant="body2">
                 •
               </Typography>
               <Link href="/privacy-policy">
                 <a>
-                  <Typography className="leading-[2] text-white underline-offset-1 hover:underline" variant="body2">
+                  <Typography className="leading-[2] text-white underline-offset-1 hover:underline font-sans" variant="body2">
                     Privacy Policy
                   </Typography>
                 </a>
               </Link>
+              <Typography className="leading-[2] text-white font-sans" variant="body2">
+                •
+              </Typography>
+              <Link href="/giveaway-terms">
+                <a>
+                  <Typography className="leading-[2] text-white underline-offset-1 hover:underline font-sans" variant="body2">
+                    Giveaway Terms & Conditions
+                  </Typography>
+                </a>
+              </Link>
             </div>
-            <Typography className="leading-[2] text-white hidden sm:block" variant="body2">
+            <Typography className="leading-[2] text-white hidden font-sans sm:block" variant="body2">
               •
             </Typography>
             <Link href="mailto:customerservice@movefit.com">
               <a className="rounded-[16px] w-[161px] flex justify-center items-center h-[32px] bg-[rgba(255,255,255,0.25)]">
-                <Typography className="leading-[2] text-white" variant="body2">
+                <Typography className="leading-[2] text-white font-sans" variant="body2">
                   Customer Support
                 </Typography>
               </a>

@@ -57,7 +57,7 @@ const Step2: React.FC<Props> = ({
   }
 
   return (
-    <div className="flex max-w-[520px] mx-auto px-[26px] x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
+    <div className="flex max-w-[520px] mx-auto px-[26px] pt-20 x:pt-0 x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
       <div />
       <form onKeyUp={(e) => e.code === 'Enter' && handleSumbitForm()}>
         <div className="w-full x:max-w-[447px] mx-auto flex-col mt-[36px] x:mt-0">
@@ -140,12 +140,12 @@ const Step2: React.FC<Props> = ({
                 className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
-                Terms of Service
+                Terms of Use
               </Typography>
             </a>
           </Link>
           <Typography
-            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1"
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
             variant="body2"
           >
             •
@@ -157,6 +157,22 @@ const Step2: React.FC<Props> = ({
                 variant="body2"
               >
                 Privacy Policy
+              </Typography>
+            </a>
+          </Link>
+          <Typography
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+            variant="body2"
+          >
+            •
+          </Typography>
+          <Link href="/giveaway-terms">
+            <a>
+              <Typography
+                className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+                variant="body2"
+              >
+                Giveaway Terms & Conditions
               </Typography>
             </a>
           </Link>

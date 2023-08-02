@@ -35,7 +35,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
   }
 
   return (
-    <div className="flex max-w-[520px] mx-auto px-[26px] x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
+    <div className="flex max-w-[520px] mx-auto px-[26px] pt-20 x:pt-0 x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
       <div />
       <div className="w-full x:w-[447px] mx-auto flex-col mt-[36px] x:mt-0">
         <div className="flex justify-center x:justify-start">
@@ -88,7 +88,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
                 className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
-                Terms of service
+                Terms of Use
               </Typography>
             </a>
           </Link>
@@ -105,6 +105,22 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
                 variant="body2"
               >
                 Privacy Policy
+              </Typography>
+            </a>
+          </Link>
+          <Typography
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+            variant="body2"
+          >
+            •
+          </Typography>
+          <Link href="/giveaway-terms">
+            <a>
+              <Typography
+                className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+                variant="body2"
+              >
+                Giveaway Terms & Conditions
               </Typography>
             </a>
           </Link>

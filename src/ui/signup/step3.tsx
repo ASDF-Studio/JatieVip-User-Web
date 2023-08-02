@@ -55,7 +55,7 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
   console.log(errors)
 
   return (
-    <div className="flex max-w-[520px] mx-auto px-[26px] x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
+    <div className="flex max-w-[520px] mx-auto px-[26px] pt-20 x:pt-0 x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
       <div />
       <div className="w-full x:w-[447px] mx-auto flex-col">
         <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[94px]">
@@ -116,15 +116,15 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
           <Link href="/terms">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
-                Terms of service
+                Terms of Use
               </Typography>
             </a>
           </Link>
           <Typography
-            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+            className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
             variant="body2"
           >
             •
@@ -132,15 +132,31 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
           <Link href="/privacy-policy">
             <a>
               <Typography
-                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1"
+                className="leading-[1.88] font-semibold text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
                 Privacy Policy
               </Typography>
             </a>
           </Link>
+          <Typography
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+            variant="body2"
+          >
+            •
+          </Typography>
+          <Link href="/giveaway-terms">
+            <a>
+              <Typography
+                className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+                variant="body2"
+              >
+                Giveaway Terms & Conditions
+              </Typography>
+            </a>
+          </Link>
         </div>
-        <Typography className="leading-[2] text-black" variant="body2">
+        <Typography className="leading-[2] text-black font-sans" variant="body2">
           © Move, Inc. All rights reserved.
         </Typography>
       </div>

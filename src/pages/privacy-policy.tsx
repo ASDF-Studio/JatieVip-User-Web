@@ -19,13 +19,13 @@ const Privacy: NextPage = () => {
             <p>
               <br />
             </p>
-            <p>Last modified: September 22, 2022</p>
+            <p>Last modified: August 2, 2023</p>
             <p>INTRODUCTION</p>
             <p>
               <br />
             </p>
             <p>
-              Teddy B LLC (&ldquo;Company&rdquo; or &ldquo;We&rdquo;) respect your privacy and are committed to
+              Teddy B LLC (&ldquo;Company&rdquo; or &ldquo;We&rdquo;) respect your privacy and are committed to 
               protecting it through our compliance
             </p>
             <p>with this policy. This policy describes:</p>
@@ -33,11 +33,11 @@ const Privacy: NextPage = () => {
               <br />
             </p>
             <p>
-              &bull; The types of information we may collect or that you may provide when you download, install, access,
+              &bull; The types of information we may collect or that you may provide when you download, install, access, 
               create a user
             </p>
             <p>
-              account with, or use the Move Fit web-based and/or mobile application and services (the
+              account with, or use the JatieVip web-based and/or mobile application and services (the
               &ldquo;App&rdquo;); and
             </p>
             <p>
@@ -45,7 +45,7 @@ const Privacy: NextPage = () => {
             </p>
             <p>&bull; Our practices for collecting, using, maintaining, protecting and disclosing that information.</p>
             <p>
-              This policy applies only to information we collect within the App, on our website, and in email, text, and
+              This policy applies only to information we collect within the App, on our website, and in email, text, and 
               other
             </p>
             <p>electronic communications sent using or in connection with this App.</p>
@@ -60,7 +60,7 @@ const Privacy: NextPage = () => {
               <br />
             </p>
             <p>
-              &bull; We collect offline or on any other Company apps or websites, including websites you may access
+              &bull; We collect offline or on any other Company apps or websites, including websites you may access 
               through this
             </p>
             <p>App; or</p>
@@ -117,8 +117,8 @@ const Privacy: NextPage = () => {
             </p>
             <p>
               information from or about a child under 13, please contact us at{' '}
-              <a data-fr-linked="true" href="mailto:customerservice@movefit.com">
-                customerservice@movefit.com
+              <a data-fr-linked="true" href="mailto:customerservice@JatieVip.com">
+                customerservice@JatieVip.com
               </a>
               .
             </p>
@@ -361,7 +361,7 @@ const Privacy: NextPage = () => {
             <p>
               current coordinates from your device&rsquo;s GPS unit. In some cases, you must provide authorization
               before the App can
-            </p>
+            </p>  
             <p>use certain APIs.</p>
             <p>
               <br />
@@ -446,7 +446,7 @@ const Privacy: NextPage = () => {
               <br />
             </p>
             <p>&bull; Give you notices about your account/subscription, including expiration and renewal notices.</p>
-            <p>
+            <p> 
               <br />
             </p>
             <p>
@@ -645,8 +645,8 @@ const Privacy: NextPage = () => {
             </p>
             <p>
               [
-              <a data-fr-linked="true" href="mailto:customerservice@movefit.com]">
-                customerservice@movefit.com]
+              <a data-fr-linked="true" href="mailto:customerservice@JatieVip.com]">
+                customerservice@JatieVip.com]
               </a>
               .
             </p>
@@ -679,8 +679,8 @@ const Privacy: NextPage = () => {
             </p>
             <p>
               data by sending us an email stating your request to [
-              <a data-fr-linked="true" href="mailto:customerservice@movefit.com">
-                customerservice@movefit.com
+              <a data-fr-linked="true" href="mailto:customerservice@JatieVip.com">
+                customerservice@JatieVip.com
               </a>
               ]. Be advised that in some cases,
             </p>
@@ -721,8 +721,8 @@ const Privacy: NextPage = () => {
             </p>
             <p>
               You may also send us an email at [
-              <a data-fr-linked="true" href="mailto:customerservice@movefit.com">
-                customerservice@movefit.com
+              <a data-fr-linked="true" href="mailto:customerservice@JatieVip.com">
+                customerservice@JatieVip.com
               </a>
               ] to request access to, correct or delete any
             </p>
@@ -761,8 +761,8 @@ const Privacy: NextPage = () => {
             </p>
             <p>
               make such a request, please send an email to [
-              <a data-fr-linked="true" href="mailto:customerservice@movefit.com">
-                customerservice@movefit.com
+              <a data-fr-linked="true" href="mailto:customerservice@JatieVip.com">
+                customerservice@JatieVip.com
               </a>
               ].
             </p>
@@ -797,18 +797,18 @@ const Privacy: NextPage = () => {
             <p>
               <br />
             </p>
-            <p>CONTACT INFORMATION</p>
+            {/* <p>CONTACT INFORMATION</p>
             <p>
               <br />
             </p>
             <p>To ask questions or comment about this privacy policy and our privacy practices, contact us at:</p>
             <p>
               [
-              <a data-fr-linked="true" href="mailto:customerservice@movefit.com">
-                customerservice@movefit.com
+              <a data-fr-linked="true" href="mailto:customerservice@JatieVip.com">
+                customerservice@JatieVip.com
               </a>
               ]
-            </p>
+            </p> */}
           </Typography>
         </div>
       </div>

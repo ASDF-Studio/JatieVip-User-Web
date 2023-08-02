@@ -21,7 +21,7 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
   }
 
   return (
-    <div className="flex max-w-[520px] mx-auto px-[26px] h-[calc(100vh-67px)] x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
+    <div className="flex max-w-[520px] mx-auto px-[26px] h-[calc(100vh-67px)] pt-20 x:pt-0 x:h-screen overflow-y-auto x:gap-[100px] x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
       <div />
       <div className="w-full x:max-w-[447px] mx-auto flex-col">
         <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[20px]">
@@ -88,12 +88,12 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
                 className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
                 variant="body2"
               >
-                Terms of Service
+                Terms of Use
               </Typography>
             </a>
           </Link>
           <Typography
-            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1"
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
             variant="body2"
           >
             •
@@ -105,6 +105,22 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
                 variant="body2"
               >
                 Privacy Policy
+              </Typography>
+            </a>
+          </Link>
+          <Typography
+            className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+            variant="body2"
+          >
+            •
+          </Typography>
+          <Link href="/giveaway-terms">
+            <a>
+              <Typography
+                className="leading-[1.88] font-semibold text-text-black hover:underline underline-offset-1 font-sans"
+                variant="body2"
+              >
+                Giveaway Terms & Conditions
               </Typography>
             </a>
           </Link>
