@@ -3,7 +3,7 @@ import { NextPage } from 'next'
 import Head from 'next/head'
 import { LandingLayout, LeftBar } from 'ui/landing'
 
-const Terms: NextPage = () => {
+const GiveawayTerms: NextPage = () => {
   return (
     <LandingLayout dark inView>
       <Head>
@@ -203,4 +203,4 @@ const Terms: NextPage = () => {
   )
 }
 
-export default Terms
+export default GiveawayTerms
