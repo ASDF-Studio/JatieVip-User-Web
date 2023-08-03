@@ -157,7 +157,7 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
           </Link>
         </div>
         <Typography className="leading-[2] text-black font-sans" variant="body2">
-          © JatieVip, Inc. All rights reserved.
+          © Jatie Vlogs LLC, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

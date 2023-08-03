@@ -205,7 +205,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
           </Link>
         </div>
         <Typography className="leading-[2] text-text-black font-sans" variant="body2">
-          © JatieVip, Inc. All rights reserved.
+          © Jatie Vlogs LLC, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

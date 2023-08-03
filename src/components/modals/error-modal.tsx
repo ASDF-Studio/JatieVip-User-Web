@@ -41,7 +41,7 @@ const BootstrapDialogTitle = (props: DialogTitleProps) => {
 
   return (
     <DialogTitle className="flex items-center justify-between px-2 py-0 m-0" {...other}>
-      <Typography variant="heading3">{children}</Typography>
+      <Typography variant="heading3" className='font-rec'>{children}</Typography>
       {onClose ? (
         <IconButton
           aria-label="close"
@@ -88,7 +88,7 @@ export const ErrorModal: React.FC<Props> = ({
         <div className="absolute bg-[#f5f7f9] h-[1px] w-full left-0 top-[74px]" />
         <DialogContent className="flex items-start gap-[21px]">
           <ExclamationIcon fill="#e92346" className=" w-[50px] pt-2" />
-          <Typography className="text-[18px] leading-normal">{`We couldn’t complete the ${
+          <Typography className="text-[18px] leading-normal font-sans">{`We couldn’t complete the ${
             isCreate ? 'creating' : 'upgrading'
           } process due to an error ${error}. Please retry.`}</Typography>
         </DialogContent>
@@ -96,7 +96,7 @@ export const ErrorModal: React.FC<Props> = ({
           <Button
             loading={loading}
             disabled={loading}
-            className="w-full"
+            className="w-full bg-secondary-light-yellow shadow-secondaryShadow font-sans"
             variant="fill"
             textClassName="text-white"
             onClick={async () => {
@@ -110,7 +110,7 @@ export const ErrorModal: React.FC<Props> = ({
           <Button
             variant="secondry"
             textClassName="text-text-blue"
-            className="w-full bg-fill-lightBlue2 shadow-none"
+            className="w-full bg-fill-lightYellow font-sans shadow-none"
             onClick={handleClose}
           >
             {cancelText}

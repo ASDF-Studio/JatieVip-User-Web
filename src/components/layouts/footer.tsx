@@ -96,7 +96,7 @@ export const Footer: FC<Props> = ({ classNames, sticky, hidden }): React.ReactEl
           </Link>
 
         <Typography variant="body2" className="leading-[2] font-sans">
-          © JatieVip, Inc. All rights reserved.
+          © Jatie Vlogs LLC, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

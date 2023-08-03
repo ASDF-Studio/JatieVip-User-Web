@@ -178,7 +178,7 @@ const Step2: React.FC<Props> = ({
           </Link>
         </div>
         <Typography className="leading-[2] text-text-black font-sans" variant="body2">
-          © JatieVip, Inc. All rights reserved.
+          © Jatie Vlogs LLC, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

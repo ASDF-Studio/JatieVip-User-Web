@@ -39,8 +39,8 @@ const BootstrapDialogTitle = (props: DialogTitleProps) => {
   const { children, onClose, ...other } = props
 
   return (
-    <DialogTitle className="flex  border-b-violet-50 items-center justify-between px-2 py-0 m-0" {...other}>
-      <Typography variant="heading3">{children}</Typography>
+    <DialogTitle className="flex border-b-violet-50 items-center justify-between px-2 py-0 m-0" {...other}>
+      <Typography variant="heading3" className='font-rec'>{children}</Typography>
       {onClose ? (
         <IconButton
           aria-label="close"
@@ -75,13 +75,13 @@ export const MobileAlertModal: React.FC<Props> = ({ open = false, setOpen }): Re
         </BootstrapDialogTitle>
         <div className="absolute bg-[#f5f7f9] h-[1px] w-full left-0 top-[74px]" />
         <DialogContent>
-          <Typography className="text-[18px] leading-normal font-semibold">
+          <Typography className="text-[18px] leading-normal font-semibold font-sans">
             Your subscription is managed by Apple’s App Store or Google’s Play Store. Please use mobile phone for
             updating.
           </Typography>
         </DialogContent>
         <DialogActions className="gap-[9px]">
-          <Button variant="fill" onClick={handleClose} textClassName="text-white" className="w-full">
+          <Button variant="fill" onClick={handleClose} textClassName="text-white" className="w-full bg-secondary-light-yellow shadow-secondaryShadow font-sans">
             Okay
           </Button>
         </DialogActions>

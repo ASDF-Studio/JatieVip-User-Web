@@ -55,7 +55,7 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
               <Button
                 color="success"
                 type="submit"
-                className="bg-fill-lightYellow shadow-secondaryShadow font-sans"
+                className="bg-fill-lightYellow font-sans"
                 textClassName="text-primary-brand"
                 variant="root"
                 onClick={handleLogin}
@@ -126,7 +126,7 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
           </Link>
         </div>
         <Typography className="leading-[2] text-text-black font-sans" variant="body2">
-          © JatieVip, Inc. All rights reserved.
+          © Jatie Vlogs LLC, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

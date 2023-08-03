@@ -40,7 +40,7 @@ const BootstrapDialogTitle = (props: DialogTitleProps) => {
 
   return (
     <DialogTitle className="flex  border-b-violet-50 items-center justify-between px-2 py-0 m-0" {...other}>
-      <Typography variant="heading3">{children}</Typography>
+      <Typography variant="heading3" className='font-rec'>{children}</Typography>
       {onClose ? (
         <IconButton
           aria-label="close"
@@ -76,46 +76,46 @@ export const CancelMobileSub: React.FC<Props> = ({ open = false, setOpen }): Rea
         <div className="absolute bg-[#f5f7f9] h-[1px] w-full left-0 top-[74px]" />
         <DialogContent>
           <div className='flex flex-col gap-5'>
-            <Typography className="text-[18px] leading-normal font-semibold">
+            <Typography className="text-[18px] leading-normal font-semibold font-sans">
               Your subscription is managed by Apple’s App Store or Google’s Play Store. Please follow these instructions
               for canceling.
             </Typography>
             <div className="flex flex-col gap-2">
-              <Typography className="text-[18px] leading-normal font-semibold text-primary-brand">iPhone</Typography>
-              <Typography className="text-[18px] leading-normal font-semibold">
+              <Typography className="text-[18px] leading-normal font-semibold text-primary-brand font-sans">iPhone</Typography>
+              <Typography className="text-[18px] leading-normal font-semibold font-sans">
                 If you paid on the app and have an iPhone, follow the below cancellation instructions:
               </Typography>
               <div className="flex flex-col px-3">
-                <Typography className="text-[18px] leading-normal font-normal">
+                <Typography className="text-[18px] leading-normal font-normal font-sans">
                   1. Go to your iPhone’s settings
                 </Typography>
-                <Typography className="text-[18px] leading-normal font-normal">
+                <Typography className="text-[18px] leading-normal font-normal font-sans">
                   2. Search for ‘Subscriptions’
                 </Typography>
-                <Typography className="text-[18px] leading-normal font-normal">
-                  3. Find your Move Fit subscription & cancel
+                <Typography className="text-[18px] leading-normal font-normal font-sans">
+                  3. Find your JatieVIP subscription & cancel
                 </Typography>
               </div>
             </div>
             <div className="flex flex-col gap-2">
-              <Typography className="text-[18px] leading-normal font-semibold text-primary-brand">Android</Typography>
-              <Typography className="text-[18px] leading-normal font-semibold">
+              <Typography className="text-[18px] leading-normal font-semibold text-primary-brand font-sans">Android</Typography>
+              <Typography className="text-[18px] leading-normal font-semibold font-sans">
                 If you paid on the app and have an Android, follow the below cancellation instructions:
               </Typography>
               <div className="flex flex-col px-3">
-                <Typography className="text-[18px] leading-normal font-normal">1. Go to Play Store</Typography>
-                <Typography className="text-[18px] leading-normal font-normal">2. Click on Account</Typography>
-                <Typography className="text-[18px] leading-normal font-normal">
+                <Typography className="text-[18px] leading-normal font-normal font-sans">1. Go to Play Store</Typography>
+                <Typography className="text-[18px] leading-normal font-normal font-sans">2. Click on Account</Typography>
+                <Typography className="text-[18px] leading-normal font-normal font-sans">
                   3. Click on Payments & Subscriptions
                 </Typography>
-                <Typography className="text-[18px] leading-normal font-normal">4. Find Move Fit app</Typography>
-                <Typography className="text-[18px] leading-normal font-normal">5. Cancel Subscription</Typography>
+                <Typography className="text-[18px] leading-normal font-normal font-sans">4. Find JatieVIP app</Typography>
+                <Typography className="text-[18px] leading-normal font-normal font-sans">5. Cancel Subscription</Typography>
               </div>
             </div>
           </div>
         </DialogContent>
         <DialogActions className="gap-[9px]">
-          <Button variant="fill" onClick={handleClose} textClassName="text-white" className="w-full">
+          <Button variant="fill" onClick={handleClose} textClassName="text-white" className="w-full bg-secondary-light-yellow shadow-secondaryShadow font-sans">
             Okay
           </Button>
         </DialogActions>

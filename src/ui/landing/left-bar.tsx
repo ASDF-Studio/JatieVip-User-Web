@@ -92,7 +92,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
       <div>
         <div className="flex flex-col gap-5 mt-[25px] ">
           <Button
-            className={` w-[272px] ${isBlue ? 'shadow-glassShadow' : 'shadow-buttonShadow2'}`}
+            className={` w-[272px] font-sans ${isBlue ? 'shadow-glassShadow' : 'shadow-buttonShadow2'}`}
             textClassName={isBlue ? 'text-primary-brand' : 'text-white'}
             variant={isBlue ? 'ghost' : 'fill'}
             onClick={() => navigateTo('/login')}
@@ -100,7 +100,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
             Login
           </Button>
           <Button
-            className="w-[272px] shadow-glassShadow "
+            className="w-[272px] shadow-glassShadow font-sans"
             variant="ghost"
             textClassName="text-primary-brand"
             onClick={() => navigateTo('/signup')}
@@ -241,7 +241,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
             </Link>
 
           <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'} font-sans`}>
-            © JatieVip, Inc. All rights reserved.
+            © Jatie Vlogs LLC, Inc. All rights reserved.
           </Typography>
         </div>
       </div>

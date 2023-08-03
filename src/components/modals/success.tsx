@@ -40,7 +40,7 @@ const BootstrapDialogTitle = (props: DialogTitleProps) => {
 
   return (
     <DialogTitle className="flex  border-b-violet-50 items-center justify-between px-2 py-0 m-0" {...other}>
-      <Typography variant="heading3">{children}</Typography>
+      <Typography variant="heading3" className='font-rec'>{children}</Typography>
       {onClose ? (
         <IconButton
           aria-label="close"
@@ -81,26 +81,26 @@ export const SuccessModal: React.FC<Props> = ({
     <div>
       <BootstrapDialog onClose={handleClose} aria-labelledby="customized-dialog-title" open={open}>
         <BootstrapDialogTitle id="customized-dialog-title" onClose={handleClose}>
-          Success
+          Successful
         </BootstrapDialogTitle>
         <div className="absolute bg-[#f5f7f9] h-[1px] w-full left-0 top-[74px]" />
         <DialogContent>
-          <Typography className="text-[18px] leading-normal">
+          <Typography className="text-[18px] leading-normal font-sans">
             {`You have successfully ${isUpgrade ? 'upgraded' : 'downgrade'} to ${to} plan from ${from} Plan.`}
           </Typography>
           {!isUpgrade && !isTrialing && (
-            <Typography className="text-[18px] leading-normal mt-2">
+            <Typography className="text-[18px] leading-normal mt-2 font-sans">
               Your plan will downgrade end of the current plan.
             </Typography>
           )}
           {(isTrialing || isUpgrade) && (
-            <Typography className="text-[18px] leading-normal mt-2">
+            <Typography className="text-[18px] leading-normal mt-2 font-sans">
               Please check the Billing History area for payment details.
             </Typography>
           )}
         </DialogContent>
         <DialogActions className="gap-[9px]">
-          <Button variant="fill" onClick={handleClose} textClassName="text-white" className="w-full">
+          <Button variant="fill" onClick={handleClose} textClassName="text-white" className="w-full bg-secondary-light-yellow shadow-secondaryShadow font-sans">
             Okay
           </Button>
         </DialogActions>

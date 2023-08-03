@@ -40,7 +40,7 @@ const BootstrapDialogTitle = (props: DialogTitleProps) => {
 
   return (
     <DialogTitle className="flex items-center justify-between px-2 py-0 m-0" {...other}>
-      <Typography variant="heading3">{children}</Typography>
+      <Typography variant="heading3" className='font-rec'>{children}</Typography>
       {onClose ? (
         <IconButton
           aria-label="close"
@@ -91,7 +91,7 @@ export const ConfirmationModal: React.FC<Props> = ({
         </BootstrapDialogTitle>
         <div className="absolute bg-[#f5f7f9] h-[1px] w-full left-0 top-[74px]" />
         <DialogContent>
-          <Typography variant="heading3">{contentText}</Typography>
+          <Typography variant="heading3" className='font-rec'>{contentText}</Typography>
         </DialogContent>
         <DialogActions className="gap-[9px]">
           <Button
@@ -99,7 +99,7 @@ export const ConfirmationModal: React.FC<Props> = ({
             textClassName="text-text-blue"
             loading={loading}
             disabled={loading}
-            className="w-full bg-fill-lightBlue2 shadow-none"
+            className="w-full bg-fill-lightYellow font-sans shadow-none"
             onClick={async () => {
               setLoading(true)
               await onAccept({ retry: false })
@@ -109,7 +109,12 @@ export const ConfirmationModal: React.FC<Props> = ({
           >
             {acceptText}
           </Button>
-          <Button variant="fill" textClassName="text-white" className="w-full" onClick={handleClose}>
+          <Button 
+            variant="fill" 
+            textClassName="text-white" 
+            className="w-full bg-secondary-light-yellow shadow-secondaryShadow font-sans" 
+            onClick={handleClose}
+          >
             {cancelText}
           </Button>
         </DialogActions>
