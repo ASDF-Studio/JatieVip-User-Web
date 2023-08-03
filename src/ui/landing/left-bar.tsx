@@ -241,7 +241,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
             </Link>
 
           <Typography variant="body2" className={`${inView ? 'leading-[2] text-black' : 'leading-[2] text-white'} font-sans`}>
-            © Move, Inc. All rights reserved.
+            © JatieVip, Inc. All rights reserved.
           </Typography>
         </div>
       </div>

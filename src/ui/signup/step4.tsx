@@ -311,7 +311,7 @@ const Step4: React.FC = (): React.ReactElement => {
           </Link>
         </div>
         <Typography className="leading-[2] text-black font-sansy" variant="body2">
-          © Move, Inc. All rights reserved.
+          © JatieVip, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

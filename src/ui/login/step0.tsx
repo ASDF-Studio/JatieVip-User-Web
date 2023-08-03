@@ -126,7 +126,7 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
           </Link>
         </div>
         <Typography className="leading-[2] text-text-black font-sans" variant="body2">
-          © Move, Inc. All rights reserved.
+          © JatieVip, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

@@ -160,7 +160,7 @@ export const LandingFooter = React.forwardRef((props, ref) => {
         <div className="flex flex-col items-center gap-5 x:gap-0 mt-[50px] order-6 x:mt-[116px]">
           <img src="/assets/logos/move-white.svg" alt="move logo white" className="max-w-[174px]" />
           <Typography className="leading-[2] text-white x:mt-[25px] font-sans" variant="body2">
-            © Move, Inc. All rights reserved.
+            © JatieVip, Inc. All rights reserved.
           </Typography>
           <div className="flex items-center flex-col sm:flex-row sm:gap-3 x:mt-[10px]">
             <div className="flex gap-3">

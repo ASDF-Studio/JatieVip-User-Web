@@ -126,7 +126,7 @@ const Step2: React.FC<Props> = ({ onChangeStep, phoneNumber = '99032894' }): Rea
           </Link>
         </div>
         <Typography className="leading-[2] text-black font-sans" variant="body2">
-          © Move, Inc. All rights reserved.
+          © JatieVip, Inc. All rights reserved.
         </Typography>
       </div>
     </div>

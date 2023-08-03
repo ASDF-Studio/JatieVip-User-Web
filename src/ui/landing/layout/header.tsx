@@ -281,7 +281,7 @@ export const LandingHeader = ({ inView, dark }) => {
               </Link>
 
             <Typography variant="body2" className=" text-black leading-[2] text-center font-sans">
-              © Move, Inc. All rights reserved.
+              © JatieVip, Inc. All rights reserved.
             </Typography>
           </div>
         </div>
