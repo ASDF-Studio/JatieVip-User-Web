@@ -15,8 +15,6 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
   const [loading, setLoading] = useState<boolean>(false)
 
   const handleLogin = (e) => {
-    e.preventDefault()
-
     onChangeStep('step1') // jatie
   }
 

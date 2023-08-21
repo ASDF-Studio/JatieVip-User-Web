@@ -14,6 +14,7 @@ export type IUser = {
   myPreference: any
   userGoals: any
   enrolledPrograms: any
+  isVIP: boolean
   subscription: {
     createdAt: string
     type: string
@@ -21,6 +22,11 @@ export type IUser = {
     valid_To: string
     transaction_id: string
   }
+  subscriptions: {
+    currentSubPackage: string
+    expiryDate: number
+    id: string
+  }[]
 }
 
 export type IProductNames = 'Monthly' | '3-Months' | '6-Months' | '1 Year'

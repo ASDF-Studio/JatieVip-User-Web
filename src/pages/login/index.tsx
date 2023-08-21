@@ -5,7 +5,7 @@ import { LoginSteps } from 'types'
 import { LoginSideBar } from 'components/loginSideBar'
 import { MainLayout } from 'components'
 import { useFormik } from 'formik'
-import { AuthProvider } from 'Contexts/Auth'
+import { AuthProvider, useAuth } from 'Contexts/Auth'
 import { useRouter } from 'next/router'
 import axios, { AxiosError } from 'axios'
 import { loginSchema } from 'utils/schema'
@@ -19,13 +19,7 @@ const Home: NextPage = (): React.ReactElement => {
   const router = useRouter()
   const [step, setStep] = useState<LoginSteps>('step0')
   const [showError, setShowError] = useState(false)
-
-  const verifyCode = async (phoneNumber: string, token: number) => {
-    await axios.post('/api/login', {
-      phoneNumber,
-      token,
-    })
-  }
+  const { verifyCode, user } = useAuth()
 
   const formik = useFormik({
     initialValues: {
@@ -39,6 +33,7 @@ const Home: NextPage = (): React.ReactElement => {
         await verifyCode(`+${phoneNumber}`, Number(code))
         router.replace('/dashboard')
       } catch (e) {
+        console.log('===', e)
         if (e instanceof AxiosError) {
           setShowError(true)
         }
@@ -79,8 +74,13 @@ const Home: NextPage = (): React.ReactElement => {
     }
   }
 
+  if (user) {
+    router.replace('/dashboard')
+    return <h1>Redirecting to dashboard</h1>
+  }
+
   return (
-    <AuthProvider>
+    <>
       <Head>
         <title>Jatie Login</title>
       </Head>
@@ -91,26 +91,8 @@ const Home: NextPage = (): React.ReactElement => {
           {getStepsUI(step)}
         </div>
       </MainLayout>
-    </AuthProvider>
+    </>
   )
 }
-
-export const getServerSideProps: GetServerSideProps = withIronSessionSsr(async ({ req, res }) => {
-  const { token, user } = req.session
-
-  if (token && user) {
-    return {
-      props: {},
-      redirect: {
-        destination: '/dashboard',
-        permanent: true,
-      },
-    }
-  }
-
-  return {
-    props: {},
-  }
-}, sessionOptions)
 
 export default Home

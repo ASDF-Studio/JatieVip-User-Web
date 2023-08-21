@@ -16,7 +16,7 @@ type Props = {
 }
 
 export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }): React.ReactElement => {
-  const { user } = useAuth()
+  const { user, logOut } = useAuth()
   const { navigateTo, pathname } = useNavigate()
   const { isTablet } = useBreakPoint()
   const [showProfileMenu, setShowProfileMenu] = useState(false)
@@ -25,14 +25,6 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
   const isDashBoard = pathname === '/dashboard'
   const isAccount = pathname === '/account'
 
-  const handleLogOut = async () => {
-    try {
-      await axios.post('/api/logout')
-      await router.push('/login')
-    } catch (e) {
-      console.log(e)
-    }
-  }
 
   const listenClickEvent = (e) => {
     if (showProfileMenu) {
@@ -121,7 +113,7 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
                 <div className="absolute w-[174px] py-[17px] -right-[20px] sm:right-0 bg-white shadow-selectShadow border border-[#e5e7ec] rounded-[12px] top-[40px]  sm:top-[45px]">
                   <div
                     onClick={() => {
-                      handleLogOut()
+                      logOut()
                       setShowProfileMenu(false)
                     }}
                     className="px-[21px] hover:bg-[#f5f7f9] py-[7px]"

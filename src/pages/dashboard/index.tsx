@@ -2,8 +2,8 @@ import type { NextPage } from 'next'
 import { MainLayout, Warning } from 'components'
 import { CreateSub, CurrentSub } from 'ui/dashboard/'
 import { ISub, IUser } from 'services/types'
-import { AuthProvider } from 'Contexts/Auth'
-import { useCallback, useEffect, useState } from 'react'
+import { AuthProvider, useAuth } from 'Contexts/Auth'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { StripeService } from 'services/stripe'
 import { StripeError } from 'lib/error'
 import { useRouter } from 'next/router'
@@ -11,47 +11,21 @@ import Head from 'next/head'
 import { isEmpty } from 'lodash'
 import { mobileSub } from 'utils/helper'
 
-type Props = {
-  user: IUser
-}
+const Home: NextPage = () => {
+  const [loading, setLoading] = useState(false)
+  const { user, ready } = useAuth()
 
-const Home: NextPage = ({ user }: Props) => {
-  const [loading, setLoading] = useState(true)
-  const [userSubs, setUserSubs] = useState<ISub>(null)
-  const router = useRouter()
-
-  useEffect(() => {
-    fetch()
-  }, [])
-
-  const fetch = useCallback(async () => {
-    try {
-      const res = await StripeService.getUserSubs()
-      if (!isEmpty(res)) {
-        setUserSubs(res)
-      } else if (user.subscribed) {
-        setUserSubs({
-          type: 'Mobile',
-          plan: {
-            interval: mobileSub[user.subscription.type].name,
-            interval_count: mobileSub[user.subscription.type].interval,
-          },
-          status: 'active',
-        })
-      }
-    } catch (e) {
-      if (e instanceof StripeError) {
-        if (e.statusCode === 401) {
-          router.push('/login')
-        }
-      }
-    } finally {
-      setLoading(false)
+  const subscription = useMemo(() => {
+    if (!isEmpty(user?.subscriptions)) {
+      return user?.subscriptions[0]
     }
-  }, [])
 
+    return null
+  }, [user])
+
+  
   return (
-    <AuthProvider userContext={user}>
+    <>
       <Head>
         <title>Dashboard</title>
       </Head>
@@ -60,10 +34,10 @@ const Home: NextPage = ({ user }: Props) => {
           <div className="max-w-screen-move-fit mx-auto px-5 min-h-[calc(100vh-160px)]">Loading</div>
         ) : (
           <div>
-            {userSubs?.status === 'past_due' && <Warning paymentUrl={userSubs?.latest_invoice.hosted_invoice_url} />}
-            {userSubs ? (
+            {/* {userSubs?.status === 'past_due' && <Warning paymentUrl={userSubs?.latest_invoice.hosted_invoice_url} />} */}
+            {user?.isVIP ? (
               <CurrentSub
-                subs={userSubs}
+                subs={subscription}
                 className="max-w-screen-move-fit mx-auto flex flex-col mt-[23px] sm:mt-[53px] min-h-[calc(100vh-209px)] px-5"
               />
             ) : (
@@ -72,10 +46,8 @@ const Home: NextPage = ({ user }: Props) => {
           </div>
         )}
       </MainLayout>
-    </AuthProvider>
+    </>
   )
 }
-
-export { default as getServerSideProps } from 'lib/ssr'
 
 export default Home
