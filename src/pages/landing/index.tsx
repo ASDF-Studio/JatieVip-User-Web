@@ -1,7 +1,7 @@
 import { NextPage } from 'next'
 import { HeroSection, SecondHero, ThirdHero, ForthHero, Apple, LandingLayout, LeftBar } from 'ui/landing'
 import { useInView } from 'react-intersection-observer'
-import { Reviews } from 'ui/landing/reviews'
+// import { Reviews } from 'ui/landing'
 
 const Landing: NextPage = () => {
   const { ref, inView } = useInView({
@@ -18,14 +18,14 @@ const Landing: NextPage = () => {
   return (
     <LandingLayout inView={inView || inViewFooter} ref={footerRef}>
       <LeftBar isBlue={inViewSecondHero} inView={inView || inViewFooter} />
-      <HeroSection />
+      {/* <HeroSection />
       <SecondHero ref={heroRef} />
       <div ref={ref}>
         <ThirdHero />
         <ForthHero />
         <Apple />
         <Reviews />
-      </div>
+      </div> */}
     </LandingLayout>
   )
 }

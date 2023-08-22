@@ -13,8 +13,11 @@ export type IUser = {
   stripe_customer_id: string
   myPreference: any
   userGoals: any
+  location: string
   enrolledPrograms: any
+  primaryEmail: string
   isVIP: boolean
+  profilePic: string
   subscription: {
     createdAt: string
     type: string
@@ -56,6 +59,7 @@ export type ISub = {
   default_payment_method?: DefaultPaymentMethod
   type?: 'Stripe' | 'Mobile'
   typeName?: string
+  currentSubPackage?: string
 }
 
 type StatusTransitions = {

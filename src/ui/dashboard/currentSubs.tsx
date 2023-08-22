@@ -2,10 +2,8 @@ import { Typography } from '@mui/material'
 import { Button, Tag, Hello, TagExpire } from 'components'
 import { DownloadApp } from 'components/download-app'
 import { useNavigate } from 'hooks/UseRouter'
-import { StripeError } from 'lib/error'
 import { useRouter } from 'next/router'
-import { FC, ReactElement, useCallback, useEffect, useState } from 'react'
-import { StripeService } from 'services/stripe'
+import { FC, ReactElement, useCallback, useMemo, useState } from 'react'
 import { IInvoice, ISub } from 'services/types'
 import { getSubsName } from 'utils/helper'
 
@@ -26,6 +24,20 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
   const subsTitle = useCallback(() => {
     return getSubsName(plan)
   }, [plan])
+  
+
+  const subscriptionName = useMemo(() => {
+    const {currentSubPackage} = subs || {}
+    
+      switch(currentSubPackage) {
+        case "com.jatievip.air.permonth": return "Monthly"
+        case "com.jatievip.air.year": return "Yearly"
+        case "": return
+        case "": return
+        case "": return
+        default : return ""
+      }
+  }, [subs])
 
   return (
     <div className={`${className}`}>
@@ -44,7 +56,7 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
 
             <Typography className="font-rec" variant="heading4">
               {/* {`${subsTitle().title} Commitment Plan`} */}
-              {` Yearly Plan`}
+              {subscriptionName}
             </Typography>
           </div>
           <div className="flex items-center  flex-col gap-y-[15px] sm:flex-row gap-x-[9px]">
@@ -71,7 +83,7 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
           Manage
         </Button>
       </div>
-      <DownloadApp />arn r
+      <DownloadApp />
     </div>
   )
 }

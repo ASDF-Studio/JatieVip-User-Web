@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 
 export const LandingHeader = ({ inView, dark }) => {
   const { navigateTo } = useNavigate()
+  
 
   const [showMenu, setShowMenu] = useState(false)
   const [isSafari, setIsSafari] = useState(false)

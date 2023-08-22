@@ -23,6 +23,7 @@ const Home: NextPage = () => {
     return null
   }, [user])
 
+  console.log(subscription)
   
   return (
     <>

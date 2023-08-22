@@ -58,7 +58,7 @@ const Home: NextPage<Props> = ({ user }) => {
   }, [])
 
   return (
-    <AuthProvider userContext={user}>
+    <>
       <Head>
         <title>Manage Plan</title>
       </Head>
@@ -74,10 +74,9 @@ const Home: NextPage<Props> = ({ user }) => {
           )
         )}
       </MainLayout>
-    </AuthProvider>
+    </>
   )
 }
 
-export { default as getServerSideProps } from 'lib/ssr'
 
 export default Home

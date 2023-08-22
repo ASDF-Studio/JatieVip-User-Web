@@ -25,6 +25,8 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
   const isDashBoard = pathname === '/dashboard'
   const isAccount = pathname === '/account'
 
+  console.log(user, "===========")
+
 
   const listenClickEvent = (e) => {
     if (showProfileMenu) {
@@ -102,7 +104,7 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
             <div id="user-menu" className="relative">
               <IconButton className="p-0" disableRipple onClick={() => setShowProfileMenu(!showProfileMenu)}>
                 <Avatar
-                  src={user?.photo}
+                  src={user?.profilePic}
                   className={`w-[35px] h-[35px] sm:w-10 sm:h-10  ${
                     showProfileMenu && ' border-[2px] border-primary-brand'
                   }`}

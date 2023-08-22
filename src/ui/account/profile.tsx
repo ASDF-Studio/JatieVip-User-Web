@@ -137,7 +137,7 @@ export const Profile = () => {
             >
               Replace
             </Button>
-            {user.photo && (
+            {user?.profilePic && (
               <Button
                 onClick={async () => {
                   setRemLoading(true)
