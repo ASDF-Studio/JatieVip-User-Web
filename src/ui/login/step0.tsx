@@ -6,6 +6,7 @@ import { Typography } from '@mui/material'
 import { LoginSteps } from 'types'
 import Link from 'next/link'
 import 'react-phone-input-2/lib/material.css'
+import { useRouter } from 'next/router'
 
 type Props = {
   onChangeStep: Dispatch<LoginSteps>
@@ -24,13 +25,12 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
       <div className="w-full x:max-w-[447px] mx-auto flex-col">
         <div className="flex mt-[28px] x:mt-0 flex-col gap-[12px] mb-[28px] x:mb-[20px]">
           <Typography variant="heading7" className="text-center font-rec x:text-left">
-              Hey there! Welcome to JatieVIP
+            Hey there! Welcome to JatieVIP
           </Typography>
         </div>
         <div className="flex flex-col gap-4">
           <form onSubmit={(e) => handleLogin(e)}>
             <div className="flex flex-col gap-4">
-
               <Button
                 color="success"
                 type="submit"
@@ -44,7 +44,7 @@ const Step0: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
                 Login
               </Button>
               <Typography className="text-[#86949f] font-sans font-semibold flex justify-center" variant="body2">
-                  or
+                or
               </Typography>
 
               <Typography variant="body2" className="font-sans font-semibold pl-5">

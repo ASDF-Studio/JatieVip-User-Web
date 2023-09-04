@@ -24,7 +24,7 @@ const CreateSubs: FC<Props> = ({ className }): ReactElement => {
 
   const [showReactiveModal, setShowReactiveModal] = useState(false)
   const [acknowledgeText, setAcknowledgeText] = useState<string>(
-    'I acknowledge that I signed up through the MoveFit website & I must cancel my membership on the website.',
+    'I acknowledge that I signed up through the JatieVIP website & I must cancel my membership on the website.',
   )
 
   const handleClickOpen = () => {
@@ -96,7 +96,7 @@ const CreateSubs: FC<Props> = ({ className }): ReactElement => {
           Download our app
         </Typography>
         <div className="flex gap-5 sm:gap-[9px]">
-          <Link href="https://play.google.com/store/apps/details?id=com.movefitness.app">
+          <Link href="https://play.google.com/store/apps/details?id=com.airlystudio.jatievip">
             <a>
               <div className="hover:cursor-pointer">
                 <img

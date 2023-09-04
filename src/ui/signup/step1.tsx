@@ -20,7 +20,6 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
   const handleLogin = async () => {
     try {
       setLoading(true)
-
       onChangeStep('step2')
     } catch (e) {
       if (e instanceof ApiErrorResponse) {

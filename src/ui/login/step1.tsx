@@ -51,7 +51,7 @@ const Step1: React.FC<Props> = ({ onChangeStep, handleChangeForm, phoneNumber })
     try {
       setLoading(true)
       await sendCode(`+${phoneNumber}`, captchaCode)
-      onChangeStep('step2')
+      onChangeStep('step10')
     } catch (err) {
       if (err instanceof AxiosError) {
         setError(err.response.data.message)

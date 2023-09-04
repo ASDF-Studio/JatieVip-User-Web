@@ -26,13 +26,11 @@ type FormValues = {
 }
 
 export const Profile = () => {
-  const { user, updateUser } = useAuth()
+  const { user, updateUser, checkUser } = useAuth()
   const [loading, setLoading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
   const [remLoading, setRemLoading] = useState(false)
-
-  console.log(user, '==============')
 
   const formik = useFormik<FormValues>({
     enableReinitialize: true,
@@ -43,7 +41,7 @@ export const Profile = () => {
       phoneNumber: user?.contact || '',
       birthDay: user?.dob || '',
       gender: user?.gender || 'male',
-      location: user?.location,
+      location: user?.location || '',
       imageURL: user?.profilePic || null,
       filePath: null,
     },
@@ -62,7 +60,8 @@ export const Profile = () => {
           username: user?.username,
           filePath: filePath,
         })
-        // updateUser(res.data)
+
+        checkUser()
       } catch (e) {
         if (e instanceof AxiosError) {
           if (e.response.status === 401) {
@@ -105,8 +104,6 @@ export const Profile = () => {
     { value: 'prefer', label: 'Prefer not to say' },
   ]
 
-  console.log(location)
-
   return (
     <div className="max-w-[400px] mx-auto mt-[1.938rem] mb-[3.25rem] flex flex-col">
       <div className="text-center">
@@ -137,12 +134,8 @@ export const Profile = () => {
               <Button
                 onClick={async () => {
                   setRemLoading(true)
-                  const res = await AccountService.updateUser({
-                    profilePic: null,
-                  })
-
-                  console.log(res)
-                  // updateUser(res.data)
+                  setFieldValue('imageURL', '')
+                  formik.submitForm()
                   setRemLoading(false)
                 }}
                 variant="ghost"
@@ -219,7 +212,7 @@ export const Profile = () => {
           </div>
           <div className="w-full">
             <BasicSelect
-              error={true}
+              error={false}
               value={location}
               name="location"
               items={countryData}

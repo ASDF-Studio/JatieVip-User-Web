@@ -24,7 +24,7 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
   const router = useRouter()
 
   const subscriptionName = useMemo(() => {
-    return getUserSubscription(type === 'Mobile' ? currentSubPackage : plan.id)
+    return getUserSubscription(type === 'Mobile' ? currentSubPackage : plan?.id)
   }, [subs])
 
   useEffect(() => {
@@ -80,7 +80,7 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
                 {`Your payment will be automatically renewed every ${subscriptionName.nickName}`}
               </Typography>
             )}
-            {subs.type !== 'Mobile' &&
+            {subs?.type !== 'Mobile' &&
               (subs?.cancel_at ? (
                 <TagExpire date={subs.current_period_end} />
               ) : (

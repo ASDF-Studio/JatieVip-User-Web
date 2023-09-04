@@ -2,16 +2,10 @@ import { BasicSelect, Button, CustomDatePicker, Input, ProfilePicture, SingleSel
 import React, { useRef, useState } from 'react'
 import { Typography } from '@mui/material'
 import Link from 'next/link'
-import { useFormik } from 'formik'
-import { arrayBufferToBase64 } from 'utils/helper'
-import axios from 'axios'
 import { useRouter } from 'next/router'
-import { ApiErrorResponse } from 'services/api'
-import { updateProfileSchema } from 'utils/schema'
 import { useAuth } from 'Contexts/Auth'
 import dayjs from 'dayjs'
-import { builtinDecode, getDimenstionSquare, imageToWebp, resize } from 'utils/image'
-import { countries } from 'constants'
+import { countryData } from '../../constants'
 
 type FormValues = {
   firstName: string
@@ -23,87 +17,29 @@ type FormValues = {
   imageURL: string
 }
 
-const Step4: React.FC = (): React.ReactElement => {
-  const { user } = useAuth()
+type Props = {
+  values: any
+  handleInputChange: any
+  setFieldValue: any
+  setFieldTouched: any
+  errors: any
+  touched: any
+  onSumbit: any
+}
+
+const Step4: React.FC<Props> = ({
+  handleInputChange,
+  values,
+  setFieldTouched,
+  setFieldValue,
+  errors,
+  touched,
+  onSumbit
+}): React.ReactElement => {
   const inputRef = useRef<HTMLInputElement>(null)
-  const router = useRouter()
 
   const [loading, setLoading] = useState<boolean>(false)
-
-  const formik = useFormik<FormValues>({
-    initialValues: {
-      firstName: user?.first_name || '',
-      lastName: user?.last_name || '',
-      email: user?.email || '',
-      birthDay: user?.date_of_birth || '',
-      gender: user?.gender,
-      isPublic: user?.public || false,
-      imageURL: user?.photo || null,
-    },
-    validationSchema: updateProfileSchema,
-    onSubmit: async ({ lastName, firstName, email, birthDay, isPublic, imageURL, gender }) => {
-      setLoading(true)
-      try {
-        await axios.post('/api/user/update', {
-          last_name: lastName,
-          first_name: firstName,
-          email,
-          date_of_birth: birthDay,
-          public: isPublic,
-          photo: imageURL,
-          gender,
-        })
-        router.push('/dashboard')
-      } catch (e) {
-        if (e instanceof ApiErrorResponse) {
-          if (e.statusCode === 401) {
-            router.push('/login')
-            // navigateTo('/login')
-          }
-          console.log(e)
-        }
-      } finally {
-        setLoading(false)
-      }
-    },
-  })
-
-  const { setFieldTouched, setFieldValue, errors, touched } = formik
-
-  const { firstName, lastName, email, birthDay, gender, isPublic, imageURL } = formik.values
-
-  const handleImageChange = async () => {
-    const files = inputRef.current?.files
-    const resizedImage = {
-      buffer: null,
-      size: 0,
-    }
-
-    if (files.length > 0) {
-      const imageData = await builtinDecode(files[0])
-      const dimension = getDimenstionSquare(imageData.width, imageData.height)
-
-      const response = await resize(imageData, {
-        height: dimension.height,
-        width: dimension.width,
-        fitMethod: 'stretch',
-        linearRGB: true,
-        method: 'lanczos3',
-        premultiply: true,
-      })
-      const image = await imageToWebp(response, true)
-      resizedImage.buffer = image.image
-      resizedImage.size = image.size
-      const compressedImage = arrayBufferToBase64(resizedImage.buffer)
-      setFieldValue('imageURL', `data:image/webp;base64, ${compressedImage}`)
-    }
-  }
-
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target
-    setFieldTouched(name, true, true)
-    formik.setFieldValue(name, value)
-  }
+  const { firstName, lastName, email, phoneNumber, birthDay, gender, imageURL, location } = values
 
   const items = [
     { value: 'male', label: 'Male' },
@@ -112,6 +48,14 @@ const Step4: React.FC = (): React.ReactElement => {
     { value: 'prefer', label: 'Prefer not to say' },
   ]
 
+  const handleImageChange = async () => {
+    const files = inputRef.current?.files
+
+    if (files.length > 0) {
+      setFieldValue('filePath', files[0])
+      setFieldValue('imageURL', URL.createObjectURL(files[0]))
+    }
+  }
 
   return (
     <div className="flex max-w-[520px] h-screen overflow-y-auto mx-auto px-[26px] pt-20 x:pt-0 x:px-[28px] w-full flex-col gap-[107px] justify-between pb-[28px] relative">
@@ -124,7 +68,7 @@ const Step4: React.FC = (): React.ReactElement => {
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            formik.submitForm()
+            onSumbit()
           }}
         >
           <div className="w-full mx-auto  flex flex-col">
@@ -202,7 +146,7 @@ const Step4: React.FC = (): React.ReactElement => {
                   </div>
                   <div className="max-w-[48%] w-full">
                     <BasicSelect
-                      error={touched.gender && errors.gender}
+                      error={false}
                       value={gender}
                       name="gender"
                       items={items}
@@ -214,54 +158,25 @@ const Step4: React.FC = (): React.ReactElement => {
                   </div>
                 </div>
                 <div className="w-full">
-                    <BasicSelect
-                      error={touched.gender && errors.gender}
-                      value={gender}
-                      name="Country"
-                      items={countries}
-                      onChange={(e) => {
-                        setFieldTouched('gender', true)
-                        handleInputChange(e)
-                      }}
-                    />
-                  </div>
+                  <BasicSelect
+                    error={touched?.gender && errors?.gender}
+                    value={location}
+                    name="Country"
+                    items={countryData}
+                    onChange={(e) => {
+                      setFieldTouched('gender', true)
+                      handleInputChange(e)
+                    }}
+                  />
+                </div>
               </div>
               <div className="flex flex-col gap-5 mt-[30px]">
-                {/* <Typography variant="subheadBold" className="text-primary-grey">
-                  Profile Type
-                </Typography>
-                <div className="flex gap-5 justify-between">
-                  <SingleSelect
-                    className="max-w-[214px]"
-                    selected={isPublic}
-                    icon={
-                      <div className="flex justify-center items-center w-[20px] h-[20px]  bg-border-blue rounded-full">
-                        <div className="bg-white w-[10px] h-[10px] rounded-full">
-                          <img src="/assets/svg/earth-americas.svg" className="w-[10px] h-[10px]" alt="world icon" />
-                        </div>
-                      </div>
-                    }
-                    text="Public"
-                    onClick={() => setFieldValue('isPublic', true)}
-                  />
-                  <SingleSelect
-                    className="max-w-[214px]"
-                    selected={!isPublic}
-                    icon={
-                      <div className="flex justify-center items-center w-[20px] h-[20px]  bg-border-blue rounded-full">
-                        <img src="/assets/svg/lock.svg" className="w-2.5 h-2.5" alt="lock icon" />
-                      </div>
-                    }
-                    text="Private"
-                    onClick={() => setFieldValue('isPublic', false)}
-                  />
-                </div> */}
                 <Button
                   type="submit"
                   loading={loading}
                   disabled={loading}
                   variant="fill"
-                  onClick={formik.submitForm}
+                  // onClick={formik.submitForm}
                   className="bg-secondary-light-yellow shadow-secondaryShadow"
                   textClassName="text-white"
                   disableRipple
@@ -293,18 +208,12 @@ const Step4: React.FC = (): React.ReactElement => {
               </Typography>
             </a>
           </Link>
-          <Typography
-          className="leading-[1.88] font-semibold text-black"
-            variant="body2"
-          >
+          <Typography className="leading-[1.88] font-semibold text-black" variant="body2">
             •
           </Typography>
           <Link href="/giveaway-terms">
             <a>
-              <Typography
-                className="leading-[1.88] font-semibold text-black font-sans"
-                variant="body2"
-              >
+              <Typography className="leading-[1.88] font-semibold text-black font-sans" variant="body2">
                 Giveaway Terms & Conditions
               </Typography>
             </a>

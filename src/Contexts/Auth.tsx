@@ -16,6 +16,7 @@ export interface AuthState {
   ready?: boolean
   verifyCode?: (phoneNumber: string, token: number) => Promise<unknown>
   userSubscription: any
+  checkUser: any
 }
 
 const AuthContext = createContext<AuthState>({} as AuthState)
@@ -85,9 +86,10 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
         phoneNumber,
         otp: code,
       })
-
       localStorage.setItem('user', JSON.stringify(user))
       setUser(user)
+
+      return user
     } catch (err) {
       console.log('=============', err)
     }
@@ -106,7 +108,9 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
   }
 
   return (
-    <AuthContext.Provider value={{ sendCode, ready, user, updateUser, verifyCode, logOut, userSubscription }}>
+    <AuthContext.Provider
+      value={{ sendCode, ready, user, updateUser, verifyCode, logOut, userSubscription, checkUser }}
+    >
       {children}
     </AuthContext.Provider>
   )

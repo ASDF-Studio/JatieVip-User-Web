@@ -1,58 +1,34 @@
 import { Button, Input } from 'components'
-import React, { Dispatch, useState } from 'react'
+import React, { Dispatch, useEffect, useState } from 'react'
 import { Typography } from '@mui/material'
 import { SignUpSteps } from 'types'
-import { useNavigate } from 'hooks/UseRouter'
-import { ApiErrorResponse } from 'services/api'
 import Link from 'next/link'
-import axios from 'axios'
-import { useFormik } from 'formik'
-import { updateUserNameSchema } from 'utils/schema'
 
 type Props = {
   onChangeStep: Dispatch<SignUpSteps>
+  username: string
+  handleInputChange: any
+  errors: any
 }
 
-const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
-  const { navigateTo } = useNavigate()
+const Step1: React.FC<Props> = ({ onChangeStep, username, handleInputChange, errors }): React.ReactElement => {
+  const [error, setError] = useState(false)
 
-  const [loading, setLoading] = useState<boolean>(false)
+  useEffect(() => {
+    if (username.trim().length > 3) {
+      setError(false)
+    }
+  }, [username])
 
-  const formik = useFormik({
-    initialValues: {
-      username: '',
-    },
-    validationSchema: updateUserNameSchema,
-    onSubmit: async ({ username }) => {
-      try {
-        setLoading(true)
-        await axios.post('/api/user/update', {
-          username: username.trim(),
-        })
-        onChangeStep('step2')
-      } catch (e) {
-        if (e instanceof ApiErrorResponse) {
-          if (e.statusCode === 401) {
-            navigateTo('/login')
-          }
-        }
-      } finally {
-        setLoading(false)
-      }
-    },
-  })
+  const handleSumbit = () => {
+    if (username.length < 3) {
+      setError(true)
 
-  const { setFieldTouched, setFieldValue, errors } = formik
+      return
+    }
 
-  const { username } = formik.values
-
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target
-    setFieldTouched(name, true, true)
-    setFieldValue(name, value)
+    onChangeStep('step2')
   }
-
-  console.log(errors)
 
   return (
     <div className="flex max-w-[520px] mx-auto px-[26px] pt-20 x:pt-0 x:h-screen overflow-y-auto x:gap-[100px]  x:px-[28px] w-full flex-col x:justify-between pb-[28px] relative">
@@ -67,7 +43,7 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
           <form
             onSubmit={(e) => {
               e.preventDefault()
-              formik.submitForm()
+              handleSumbit()
             }}
           >
             <div className="flex font-rec flex-col gap-4">
@@ -76,9 +52,11 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
                 placeholder="@Username"
                 name="username"
                 value={username}
-                onChange={handleInputChange}
+                onChange={(e) => {
+                  handleInputChange(e)
+                }}
                 className="rounded-lg py-[2px] px-3 bg-border-grey font-sans"
-                status={errors.username && 'error'}
+                status={error && 'error'}
                 helperText={errors.username}
               />
               <div className="max-w-[460px] pb-6 pt-2">
@@ -100,9 +78,9 @@ const Step1: React.FC<Props> = ({ onChangeStep }): React.ReactElement => {
                 textClassName="text-white"
                 variant="fill"
                 type="submit"
-                onClick={formik.submitForm}
-                loading={loading}
-                disabled={loading}
+                // onClick={handleSumbit}
+                // loading={loading}
+                // disabled={error}
               >
                 Next
               </Button>

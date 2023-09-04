@@ -116,7 +116,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
               className="p-0"
               disableRipple
               onClick={() => {
-                window.open('https://www.facebook.com/movefitapp', '_blank')
+                window.open('https://www.facebook.com/JatieVlogsVideos', '_blank')
               }}
             >
               <FacebookIcon className="w-[20px] hover:opacity-80" fill={`${inView ? 'black' : 'white'}`} />
@@ -125,7 +125,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
               className="p-0"
               disableRipple
               onClick={() => {
-                window.open('https://www.tiktok.com/@joshxkatiefit', '_blank')
+                window.open('https://www.tiktok.com/@joshxkatie', '_blank')
               }}
             >
               <TikTokIcon className="w-[18px] hover:opacity-80" fill={`${inView ? 'black' : 'white'}`} />
@@ -134,7 +134,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
               className="p-0"
               disableRipple
               onClick={() => {
-                window.open('https://www.snapchat.com/add/themovefitapp', '_blank')
+                window.open('https://www.snapchat.com/add/joshbrueckner', '_blank')
               }}
             >
               <SnapChat className="w-[21px] hover:opacity-80" fill={`${inView ? 'black' : 'white'}`} />
@@ -143,7 +143,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
               className="p-0"
               disableRipple
               onClick={() => {
-                window.open('https://youtube.com/channel/UCHtMq7sjroEvqdWIjFne7NA', '_blank')
+                window.open('https://www.youtube.com/c/JatieVlogs', '_blank')
               }}
             >
               <YoutubeIcon className="w-[25px] hover:opacity-80" fill={`${inView ? 'black' : 'white'}`} />
@@ -153,7 +153,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
               className="p-0"
               disableRipple
               onClick={() => {
-                window.open('https://www.instagram.com/moveapp/', '_blank')
+                window.open('https://www.instagram.com/jatievip', '_blank')
               }}
             >
               <InstagramIcon className="w-[20px] hover:opacity-80" fill={`${inView ? 'black' : 'white'}`} />
@@ -169,7 +169,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
             DOWNLOAD
           </Typography>
           <div className="flex justify-between">
-            <Link href="https://play.google.com/store/apps/details?id=com.movefitness.app">
+            <Link href="https://play.google.com/store/apps/details?id=com.airlystudio.jatievip">
               <a>
                 <div className="hover:cursor-pointer w-fit">
                   <img
@@ -180,7 +180,7 @@ export const LeftBar: React.FC<Props> = ({ inView, isBlue }) => {
                 </div>
               </a>
             </Link>
-            <Link href="https://apps.apple.com/us/app/move-fitness-app/id1623388100">
+            <Link href="https://apps.apple.com/us/app/jatievip/id1665362080">
               <a>
                 <div className="hover:cursor-pointer w-fit">
                   <img

@@ -1,22 +1,24 @@
 import type { NextPage } from 'next'
 import { MainLayout, Warning } from 'components'
 import { CreateSub, CurrentSub } from 'ui/dashboard/'
-import { ISub, IUser } from 'services/types'
-import { AuthProvider, useAuth } from 'Contexts/Auth'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { StripeService } from 'services/stripe'
-import { StripeError } from 'lib/error'
-import { useRouter } from 'next/router'
+import { useAuth } from 'Contexts/Auth'
 import Head from 'next/head'
-import { isEmpty } from 'lodash'
-import { mobileSub } from 'utils/helper'
+import { useRouter } from 'next/router'
 
 const Home: NextPage = () => {
   const { user, ready, userSubscription } = useAuth()
+  const router = useRouter()
 
   if (!ready) {
     return <h1>Loading...</h1>
   }
+
+  if (ready && !user) {
+    router.push('/')
+    return <h1>Redirecting to login page</h1>
+  }
+
+  console.log('user ===================             ', user)
 
   return (
     <>

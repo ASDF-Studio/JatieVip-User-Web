@@ -13,6 +13,8 @@ import { sessionOptions } from 'lib/session'
 import { withIronSessionSsr } from 'iron-session/next'
 import Head from 'next/head'
 import Step0 from 'ui/login/step0'
+import { Step3, Step4 } from 'ui/signup'
+import { IUser } from 'services/types'
 // import { Step1, Step2, Step3, Step4 } from 'ui/signup'
 
 const Home: NextPage = (): React.ReactElement => {
@@ -31,7 +33,6 @@ const Home: NextPage = (): React.ReactElement => {
       setShowError(false)
       try {
         await verifyCode(`+${phoneNumber}`, Number(code))
-        router.replace('/dashboard')
       } catch (e) {
         console.log('===', e)
         if (e instanceof AxiosError) {
@@ -59,6 +60,10 @@ const Home: NextPage = (): React.ReactElement => {
         return <Step0 phoneNumber={phoneNumber} handleChangeForm={handleInputChange} onChangeStep={handleChangeStep} />
       case 'step1':
         return <Step1 phoneNumber={phoneNumber} handleChangeForm={handleInputChange} onChangeStep={handleChangeStep} />
+      case 'step2':
+        return <Step3 onChangeStep={handleChangeStep} />
+      case 'step3':
+        return <Step4 />
       default:
         return (
           <Step2
@@ -75,8 +80,13 @@ const Home: NextPage = (): React.ReactElement => {
   }
 
   if (user) {
-    router.replace('/dashboard')
-    return <h1>Redirecting to dashboard</h1>
+    if (!user?.username || !user?.primaryEmail) {
+      router.replace('/signup')
+      return <h1>Redirecting to signup</h1>
+    } else {
+      router.replace('/dashboard')
+      return <h1>Redirecting to dashboard</h1>
+    }
   }
 
   return (
