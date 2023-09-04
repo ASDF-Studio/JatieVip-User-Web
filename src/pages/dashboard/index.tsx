@@ -17,9 +17,7 @@ const Home: NextPage = () => {
     router.push('/')
     return <h1>Redirecting to login page</h1>
   }
-
-  console.log('user ===================             ', user)
-
+  
   return (
     <>
       <Head>

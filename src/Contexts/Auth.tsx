@@ -87,8 +87,7 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
         otp: code,
       })
       localStorage.setItem('user', JSON.stringify(user))
-      setUser(user)
-
+      checkUser()
       return user
     } catch (err) {
       console.log('=============', err)

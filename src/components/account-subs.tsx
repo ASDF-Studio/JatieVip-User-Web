@@ -24,7 +24,7 @@ export const AccountSubs: FC<Props> = ({ classname, onCancel, userSubs }): React
   }, [userSubs])
 
   useEffect(() => {
-    if (userSubs.type === 'Mobile') {
+    if (userSubs?.type === 'Mobile') {
       setLoading(false)
 
       return

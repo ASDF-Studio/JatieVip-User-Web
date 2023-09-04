@@ -205,7 +205,7 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
                 setReactivateText('Are you sure you want to activate Auto Renewal?')
                 setShowReactiveModal(true)
               } else {
-                if (currentSubs.type === 'Mobile') {
+                if (currentSubs?.type === 'Mobile') {
                   setShowMobileAlert(true)
 
                   return

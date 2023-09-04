@@ -27,7 +27,7 @@ export const Billing: React.FC<Props> = ({
   const [loading, setLoading] = useState<boolean>(false)
 
   useEffect(() => {
-    if (sub.type === 'Mobile') {
+    if (sub?.type === 'Mobile') {
       return
     }
     setInvoices([])

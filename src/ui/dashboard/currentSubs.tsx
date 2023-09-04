@@ -28,7 +28,7 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
   }, [subs])
 
   useEffect(() => {
-    if (subs.type === 'Mobile') {
+    if (subs?.type === 'Mobile') {
       setLoading(false)
 
       return
