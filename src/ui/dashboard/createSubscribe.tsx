@@ -8,6 +8,7 @@ import { FC, ReactElement, useState } from 'react'
 import { StripeService } from 'services/stripe'
 import { ISelectedProduct } from 'services/types'
 import { SubsPLans } from '../../constants'
+import { useAuth } from 'Contexts/Auth'
 
 type Props = {
   className?: string
@@ -18,6 +19,7 @@ const CreateSubs: FC<Props> = ({ className }): ReactElement => {
   const [selected, setSelected] = useState<ISelectedProduct>(SubsPLans[1] as ISelectedProduct)
   const [error, setError] = useState<string>(null)
   const [showError, setShowError] = useState<boolean>(false)
+  const { user } = useAuth()
   const router = useRouter()
 
   const [showReactiveModal, setShowReactiveModal] = useState(false)
@@ -32,7 +34,10 @@ const CreateSubs: FC<Props> = ({ className }): ReactElement => {
     setLoading(true)
     setShowError(false)
     try {
-      const stripeSesion = await StripeService.createSession({ selectedProduct: selected.title })
+      const stripeSesion = await StripeService.createSession({
+        productName: selected.title.toLowerCase(),
+        userId: user.id,
+      })
 
       window.location.href = stripeSesion.url
     } catch (e) {
@@ -87,7 +92,9 @@ const CreateSubs: FC<Props> = ({ className }): ReactElement => {
         </div>
       </div>
       <div className="w-full max-w-[385px] mx-auto sm:mx-0 sm:max-w-full flex-col sm:flex-row bg-fill-lightYellow  py-[30px]  gap-y-[14px] rounded-lg flex justify-between items-center mt-[30px] px-[25px] sm:px-[40px]">
-        <Typography variant="heading3" className='font-rec'>Download our app</Typography>
+        <Typography variant="heading3" className="font-rec">
+          Download our app
+        </Typography>
         <div className="flex gap-5 sm:gap-[9px]">
           <Link href="https://play.google.com/store/apps/details?id=com.movefitness.app">
             <a>

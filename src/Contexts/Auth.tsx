@@ -1,8 +1,10 @@
 /* eslint-disable */
 import axios, { AxiosResponse } from 'axios'
+import { isEmpty } from 'lodash'
 import { useRouter } from 'next/router'
 import React, { createContext, FC, useContext, useEffect, useState } from 'react'
 import { AuthService } from 'services'
+import { StripeService } from 'services/stripe'
 import { IUser } from 'services/types'
 
 export interface AuthState {
@@ -13,6 +15,7 @@ export interface AuthState {
   logOut?: () => void
   ready?: boolean
   verifyCode?: (phoneNumber: string, token: number) => Promise<unknown>
+  userSubscription: any
 }
 
 const AuthContext = createContext<AuthState>({} as AuthState)
@@ -26,6 +29,7 @@ declare global {
 export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<IUser>(null)
   const [ready, setReady] = useState<boolean>(false)
+  const [userSubscription, setUserSubscription] = useState(null)
   const router = useRouter()
 
   const checkUser = async () => {
@@ -33,7 +37,32 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
       const localUser = localStorage.getItem('user')
 
       if (localUser) {
-        setUser(JSON.parse(localUser))
+        const id = JSON.parse(localUser).id
+
+        const res = await AuthService.getAccount({ userId: id })
+        setUser({
+          ...res.data,
+        })
+
+        if (!isEmpty(res.data.subscriptions)) {
+          const sub = res.data.subscriptions[0]
+
+          if (sub.stripe_subscription_id) {
+            const stripeSub = await StripeService.getUserSubs({
+              userId: id,
+            })
+
+            setUserSubscription({
+              ...stripeSub,
+              type: 'Stripe',
+            })
+          } else {
+            setUserSubscription({
+              ...sub,
+              type: 'Mobile',
+            })
+          }
+        }
       }
     } catch (err) {
       console.log(err)
@@ -52,7 +81,6 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
 
   const verifyCode = async (phoneNumber: string, code: number) => {
     try {
-      console.log(phoneNumber, code)
       const user = await AuthService.verifyLogin({
         phoneNumber,
         otp: code,
@@ -78,7 +106,7 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
   }
 
   return (
-    <AuthContext.Provider value={{ sendCode, ready, user, updateUser, verifyCode, logOut }}>
+    <AuthContext.Provider value={{ sendCode, ready, user, updateUser, verifyCode, logOut, userSubscription }}>
       {children}
     </AuthContext.Provider>
   )

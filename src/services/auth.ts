@@ -25,9 +25,9 @@ const Service = {
     rest.post<IUser>('auth/verifyotp', {
       body,
     }),
-  getAccount: ({ token }: { token: string }) =>
-    rest.get<IUser>('auth/me', {
-      jwttoken: token,
+  getAccount: (body: { userId: string }) =>
+    rest.post<{ data: IUser }>('user', {
+      body,
     }),
 }
 

@@ -9,7 +9,9 @@ import dayjs from 'dayjs'
 import { useRouter } from 'next/router'
 import { builtinDecode, getDimenstionSquare, imageToWebp, resize } from 'utils/image'
 import { arrayBufferToBase64 } from 'utils/helper'
-import { countries } from 'constants'
+import { countries, countryData } from '../../constants'
+import { AccountService } from 'services'
+import { isEmpty } from 'lodash'
 
 type FormValues = {
   firstName: string
@@ -18,8 +20,9 @@ type FormValues = {
   phoneNumber: string
   birthDay: string
   gender: string
-  isPublic: boolean
   imageURL: string | null
+  location: string
+  filePath: string
 }
 
 export const Profile = () => {
@@ -28,32 +31,38 @@ export const Profile = () => {
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
   const [remLoading, setRemLoading] = useState(false)
+
+  console.log(user, '==============')
+
   const formik = useFormik<FormValues>({
     enableReinitialize: true,
     initialValues: {
-      firstName: user?.first_name || '',
-      lastName: user?.last_name || '',
-      email: user?.email || '',
-      phoneNumber: user?.phone_number || '',
-      birthDay: user?.date_of_birth || '',
+      firstName: user?.fullName.split(' ')?.[0] || '',
+      lastName: user?.fullName.split(' ')?.[1] || '',
+      email: user?.primaryEmail || '',
+      phoneNumber: user?.contact || '',
+      birthDay: user?.dob || '',
       gender: user?.gender || 'male',
-      isPublic: user?.public,
-      imageURL: user?.photo || null,
+      location: user?.location,
+      imageURL: user?.profilePic || null,
+      filePath: null,
     },
     validationSchema: updateProfileSchema,
-    onSubmit: async ({ firstName, lastName, email, birthDay, gender, isPublic, imageURL }) => {
+    onSubmit: async ({ firstName, lastName, email, birthDay, gender, imageURL, filePath, location }) => {
       setLoading(true)
       try {
-        const res = await axios.post('/api/user/update', {
-          last_name: lastName,
-          first_name: firstName,
-          email,
-          date_of_birth: birthDay,
-          public: isPublic,
-          photo: imageURL,
-          gender,
+        const res = await AccountService.updateUser({
+          fullname: `${firstName} ${lastName}`.trim(),
+          primaryEmail: email,
+          dob: birthDay,
+          location,
+          profilePic: imageURL,
+          gender: gender.toLowerCase(),
+          id: user?.id,
+          username: user?.username,
+          filePath: filePath,
         })
-        updateUser(res.data)
+        // updateUser(res.data)
       } catch (e) {
         if (e instanceof AxiosError) {
           if (e.response.status === 401) {
@@ -72,34 +81,16 @@ export const Profile = () => {
 
   const handleImageChange = async () => {
     const files = inputRef.current?.files
-    const resizedImage = {
-      buffer: null,
-      size: 0,
-    }
 
     if (files.length > 0) {
-      const imageData = await builtinDecode(files[0])
-      const dimension = getDimenstionSquare(imageData.width, imageData.height)
-
-      const response = await resize(imageData, {
-        height: dimension.height,
-        width: dimension.width,
-        fitMethod: 'stretch',
-        linearRGB: true,
-        method: 'lanczos3',
-        premultiply: true,
-      })
-      const image = await imageToWebp(response, true)
-      resizedImage.buffer = image.image
-      resizedImage.size = image.size
-      const compressedImage = arrayBufferToBase64(resizedImage.buffer)
-      setFieldValue('imageURL', `data:image/webp;base64, ${compressedImage}`)
+      setFieldValue('filePath', files[0])
+      setFieldValue('imageURL', URL.createObjectURL(files[0]))
     }
   }
 
   const { setFieldTouched, touched, errors, setFieldValue } = formik
 
-  const { firstName, lastName, email, phoneNumber, birthDay, gender, isPublic, imageURL } = formik.values
+  const { firstName, lastName, email, phoneNumber, birthDay, gender, imageURL, location } = formik.values
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -114,16 +105,21 @@ export const Profile = () => {
     { value: 'prefer', label: 'Prefer not to say' },
   ]
 
+  console.log(location)
+
   return (
     <div className="max-w-[400px] mx-auto mt-[1.938rem] mb-[3.25rem] flex flex-col">
       <div className="text-center">
-        <Typography variant="heading1" className='font-rec'>Your profile</Typography>
+        <Typography variant="heading1" className="font-rec">
+          Your profile
+        </Typography>
       </div>
       <div className="flex gap-[19px] items-center mt-[1.875rem]">
         <ProfilePicture url={imageURL} />
-
         <div className="flex flex-col gap-1.5 w-full">
-          <Typography variant="bodyBold" className='font-sans'>Profile Picture</Typography>
+          <Typography variant="bodyBold" className="font-sans">
+            Profile Picture
+          </Typography>
           <input className="hidden" type="file" accept="image/*" ref={inputRef} onChange={() => handleImageChange()} />
           <div className="flex gap-2.5 w-full">
             <Button
@@ -141,10 +137,12 @@ export const Profile = () => {
               <Button
                 onClick={async () => {
                   setRemLoading(true)
-                  const res = await axios.post('/api/user/update', {
-                    photo: null,
+                  const res = await AccountService.updateUser({
+                    profilePic: null,
                   })
-                  updateUser(res.data)
+
+                  console.log(res)
+                  // updateUser(res.data)
                   setRemLoading(false)
                 }}
                 variant="ghost"
@@ -221,12 +219,12 @@ export const Profile = () => {
           </div>
           <div className="w-full">
             <BasicSelect
-              error={touched.gender && errors.gender}
-              value={gender}
-              name="Country"
-              items={countries}
+              error={true}
+              value={location}
+              name="location"
+              items={countryData}
               onChange={(e) => {
-                setFieldTouched('gender', true)
+                setFieldTouched('location', true)
                 handleInputChange(e)
               }}
             />

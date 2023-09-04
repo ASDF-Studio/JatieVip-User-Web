@@ -6,12 +6,13 @@ import { MobileAlertModal } from 'components/modals/mobileAlert'
 import { SuccessModal } from 'components/modals/success'
 import { StripeError } from 'lib/error'
 import { useRouter } from 'next/router'
-import { FC, ReactElement, useCallback, useEffect, useState, useRef } from 'react'
+import { FC, ReactElement, useCallback, useEffect, useState, useRef, useMemo } from 'react'
 import { StripeService } from 'services/stripe'
 import { ISelectedProduct, ISub } from 'services/types'
 import { BillingModal } from 'ui/modals'
-import { getSubsName } from 'utils/helper'
+import { getSubsName, getUserSubscription } from 'utils/helper'
 import { SubsPLans } from '../../constants'
+import { useAuth } from 'Contexts/Auth'
 
 type Props = {
   className?: string
@@ -30,6 +31,7 @@ type SuccesInfo = {
 }
 
 const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
+  const { user } = useAuth()
   const [showModal, setShowModal] = useState<boolean>(false)
   const [showAutoRenewalModal, setShowAutoRenewalModal] = useState(false)
   const [showBillingModal, setShowBillingModal] = useState(false)
@@ -45,15 +47,15 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
   const [showMobileCancel, setShowMobileCancel] = useState(false)
   const [showMobileAlert, setShowMobileAlert] = useState(false)
   const router = useRouter()
-  const { plan } = currentSubs
+  const { currentSubPackage } = currentSubs || {}
 
   const retryFunRef = useRef<({ retry }: { retry: boolean }) => Promise<void>>(null)
 
-  const currentPlan = useCallback(() => {
-    return getSubsName(plan)
-  }, [plan])
+  const subscriptionName = useMemo(() => {
+    return getUserSubscription(currentSubs?.type === 'Mobile' ? currentSubPackage : currentSubs?.plan?.id)
+  }, [currentSubs])
 
-  const isUpgrade = currentPlan().weight < selected?.weight
+  const isUpgrade = subscriptionName.weight < selected?.weight
 
   const createScheduleSub = useCallback(
     async (params: FunctionParams) => {
@@ -61,17 +63,21 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
 
       try {
         const res = await StripeService.createScheduleSub({
-          selectedProduct: selected.title,
+          changeProductId: selected.id,
+          userId: user?.id,
         })
+
         setShowError(false)
-        setCurrentSubs(res)
+        setCurrentSubs({
+          ...res,
+          type: 'Stripe',
+        })
         setSuccessInfo({
           isUpgrade,
           isTrialing: currentSubs.status === 'trialing',
-          from: currentPlan().title,
+          from: subscriptionName.title,
           to: selected.title,
         })
-
         setSuccessModal(true)
       } catch (e) {
         if (e instanceof StripeError) {
@@ -93,10 +99,15 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
   const cancelAutoRenewal = useCallback(async (params: FunctionParams) => {
     const { retry = false } = params || {}
     try {
-      const res = await StripeService.updateCurrentSub({
+      const res = await StripeService.cancelSubscription({
+        userId: user.id,
         endAtThePeriod: true,
       })
-      setCurrentSubs(res)
+
+      setCurrentSubs({
+        ...res,
+        type: 'Stripe',
+      })
       setSelected(null)
       setShowError(false)
     } catch (e) {
@@ -114,19 +125,18 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
     }
   }, [])
 
-  useEffect(() => {
-    if (!currentSubs.cancel_at) {
-      setSelected(SubsPLans.filter((x) => x.title !== currentPlan().title)[1] as ISelectedProduct)
-    }
-  }, [currentSubs])
-
   const reActiveSubs = useCallback(async (params: FunctionParams) => {
     const { retry = false } = params || {}
     try {
-      const res = await StripeService.updateCurrentSub({
+      const updatedSubscription = await StripeService.cancelSubscription({
+        userId: user.id,
         endAtThePeriod: false,
       })
-      setCurrentSubs(res)
+
+      setCurrentSubs({
+        ...updatedSubscription,
+        type: 'Stripe',
+      })
       setShowError(false)
     } catch (e) {
       if (e instanceof StripeError) {
@@ -173,7 +183,7 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
       </div>
       <div className="flex flex-col gap-[15px] sm:gap-[37px] mt-[15px] sm:mt-5">
         <BoxSelect
-          data={SubsPLans.filter((x) => x.title !== currentPlan().title)}
+          data={SubsPLans.filter((x) => x.title !== subscriptionName.title)}
           onChange={(value) => {
             if (currentSubs.cancel_at) {
               setReactivateText('To choose a new plan, you have to reactivate Auto Renewal.')
@@ -205,7 +215,7 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
             }}
             disableRipple
           >
-            {currentSubs.cancel_at ? 'Reactivate' : isUpgrade ? 'Upgrade' : 'Downgrade'}
+            {currentSubs?.cancel_at ? 'Reactivate' : isUpgrade ? 'Upgrade' : 'Downgrade'}
           </Button>
           <Typography variant="bodyBold" className="text-fill-grey text-center font-sans max-w-[290px] sm:max-w-full">
             All transactions are secure and encrypted by{' '}
@@ -233,7 +243,10 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
         <AccountSubs
           userSubs={currentSubs}
           classname="my-[30px] sm:mt-[53px] mb-[4.188rem]"
-          onCancel={() => (currentSubs.type === 'Mobile' ? setShowMobileCancel(true) : setShowAutoRenewalModal(true))}
+          onCancel={() => {
+            console.log('clicked =======')
+            currentSubs?.type === 'Mobile' ? setShowMobileCancel(true) : setShowAutoRenewalModal(true)
+          }}
         />
       )}
 
@@ -249,7 +262,7 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
         setOpen={setShowModal}
         contentText={`Are you sure you want to ${
           isUpgrade ? 'upgrade' : 'downgrade'
-        } your plan from ${currentPlan()?.title.toLowerCase()} to ${selected?.title.toLocaleLowerCase()}?`}
+        } your plan from ${subscriptionName?.title?.toLowerCase()} to ${selected?.title.toLocaleLowerCase()}?`}
       />
       <ConfirmationModal
         open={showAutoRenewalModal}

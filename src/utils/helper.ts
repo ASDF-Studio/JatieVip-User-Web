@@ -84,3 +84,36 @@ export const mobileSub = {
     interval: 6,
   },
 }
+
+export const getUserSubscription = (currentSubPackage): { title: string; weight: number; nickName: string } => {
+  switch (currentSubPackage) {
+    case 'com.jatievip.air.permonth':
+      return {
+        title: 'Monthly',
+        weight: 1,
+        nickName: 'month',
+      }
+    case 'com.jatievip.air.year':
+      return {
+        title: 'Yearly',
+        weight: 12,
+        nickName: 'year',
+      }
+    case 'price_1Nk2tTGp4Ud4v7XQlEXRyTBc':
+      return {
+        title: 'Monthly',
+        weight: 1,
+        nickName: 'month',
+      }
+    case 'price_1Nk2xzGp4Ud4v7XQSi2rtqkA':
+      return {
+        title: 'Yearly',
+        weight: 12,
+        nickName: 'year',
+      }
+    case '':
+      return
+    default:
+      return ''
+  }
+}

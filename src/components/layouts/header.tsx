@@ -25,9 +25,6 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
   const isDashBoard = pathname === '/dashboard'
   const isAccount = pathname === '/account'
 
-  console.log(user, "===========")
-
-
   const listenClickEvent = (e) => {
     if (showProfileMenu) {
       const el = document.getElementById('user-menu')
@@ -36,6 +33,8 @@ export const Header: FC<Props> = ({ classNames = '', withNavBar = true, hidden }
       }
     }
   }
+
+  console.log(user, ' =====')
 
   useEffect(() => {
     document.addEventListener('click', listenClickEvent)

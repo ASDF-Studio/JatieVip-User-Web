@@ -96,7 +96,7 @@ export const ConfirmationModal: React.FC<Props> = ({
         <DialogActions className="gap-[9px]">
           <Button
             variant="secondry"
-            textClassName="text-text-blue"
+            textClassName="text-secondary-light-yellow"
             loading={loading}
             disabled={loading}
             className="w-full bg-fill-lightYellow font-sans shadow-none"

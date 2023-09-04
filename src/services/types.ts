@@ -1,5 +1,5 @@
 export type IUser = {
-  id: number
+  id: string
   username: string
   first_name: string
   last_name: string
@@ -16,7 +16,10 @@ export type IUser = {
   location: string
   enrolledPrograms: any
   primaryEmail: string
+  contact: string
   isVIP: boolean
+  dob: string
+  fullName: string
   profilePic: string
   subscription: {
     createdAt: string
@@ -29,6 +32,7 @@ export type IUser = {
     currentSubPackage: string
     expiryDate: number
     id: string
+    stripe_subscription_id: string
   }[]
 }
 
@@ -38,6 +42,7 @@ export type ISelectedProduct = {
   title: IProductNames
   weight: number
   value: string
+  id: string
 }
 
 export type IPlan = {
@@ -46,6 +51,7 @@ export type IPlan = {
   amount?: number
   nickName?: string
   planName?: string
+  id: string
 }
 
 export type ISub = {
@@ -60,6 +66,7 @@ export type ISub = {
   type?: 'Stripe' | 'Mobile'
   typeName?: string
   currentSubPackage?: string
+  expiryDate?: number
 }
 
 type StatusTransitions = {

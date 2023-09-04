@@ -1,11 +1,14 @@
 import { Typography } from '@mui/material'
+import { useAuth } from 'Contexts/Auth'
 import { Button, Tag, Hello, TagExpire } from 'components'
 import { DownloadApp } from 'components/download-app'
 import { useNavigate } from 'hooks/UseRouter'
+import { StripeError } from 'lib/error'
 import { useRouter } from 'next/router'
-import { FC, ReactElement, useCallback, useMemo, useState } from 'react'
+import { FC, ReactElement, useEffect, useMemo, useState } from 'react'
+import { StripeService } from 'services/stripe'
 import { IInvoice, ISub } from 'services/types'
-import { getSubsName } from 'utils/helper'
+import { getUserSubscription } from 'utils/helper'
 
 type Props = {
   className?: string
@@ -13,31 +16,45 @@ type Props = {
 }
 
 const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
-  const { plan } = subs
+  const { currentSubPackage, expiryDate, plan, type } = subs || {}
   const { navigateTo } = useNavigate()
+  const { user } = useAuth()
   const [loading, setLoading] = useState(true)
+  const [upcomingInvoice, setUpcomingInvoice] = useState<IInvoice>(null)
   const router = useRouter()
 
-  const [upcomingInvoice, setUpcomingInvoice] = useState<IInvoice>(null)
-
-
-  const subsTitle = useCallback(() => {
-    return getSubsName(plan)
-  }, [plan])
-  
-
   const subscriptionName = useMemo(() => {
-    const {currentSubPackage} = subs || {}
-    
-      switch(currentSubPackage) {
-        case "com.jatievip.air.permonth": return "Monthly"
-        case "com.jatievip.air.year": return "Yearly"
-        case "": return
-        case "": return
-        case "": return
-        default : return ""
-      }
+    return getUserSubscription(type === 'Mobile' ? currentSubPackage : plan.id)
   }, [subs])
+
+  useEffect(() => {
+    if (subs.type === 'Mobile') {
+      setLoading(false)
+
+      return
+    }
+    if (subs && !subs.cancel_at) {
+      fetcher()
+    }
+  }, [subs])
+
+  const fetcher = async () => {
+    try {
+      setLoading(true)
+      const res = await StripeService.getUpcomingInvoice({
+        userId: user?.id,
+      })
+      setUpcomingInvoice(res)
+    } catch (e) {
+      if (e instanceof StripeError) {
+        if (e.statusCode === 401) {
+          router.push('/login')
+        }
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className={`${className}`}>
@@ -53,23 +70,32 @@ const CurrentSubs: FC<Props> = ({ className, subs }): ReactElement => {
             <Typography variant="heading4" className="font-rec">
               {subs?.cancel_at ? 'You were subscribed to the' : `You are subscribed to the`}
             </Typography>
-
             <Typography className="font-rec" variant="heading4">
-              {/* {`${subsTitle().title} Commitment Plan`} */}
-              {subscriptionName}
+              {subscriptionName.title}
             </Typography>
           </div>
           <div className="flex items-center  flex-col gap-y-[15px] sm:flex-row gap-x-[9px]">
             {!subs?.cancel_at && (
               <Typography variant="subhead" className="text-fill-grey text-center sm:text-left">
-                {`Your payment will be automatically renewed every ${subsTitle().nickName}`}
+                {`Your payment will be automatically renewed every ${subscriptionName.nickName}`}
               </Typography>
             )}
             {subs.type !== 'Mobile' &&
               (subs?.cancel_at ? (
                 <TagExpire date={subs.current_period_end} />
               ) : (
-                <Tag loading={loading} date={upcomingInvoice?.created} price={upcomingInvoice?.amount_due} />
+                <Tag
+                  type={type}
+                  loading={loading}
+                  date={type === 'Mobile' ? expiryDate : upcomingInvoice?.created}
+                  price={
+                    type === 'Mobile'
+                      ? subscriptionName.title === 'Monthly'
+                        ? 12.99
+                        : 99
+                      : upcomingInvoice?.amount_due
+                  }
+                />
               ))}
           </div>
         </div>

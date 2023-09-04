@@ -1,6 +1,7 @@
 import axios, { AxiosError } from 'axios'
 import { StripeError } from 'lib/error'
 import { IInvoice, ISub } from './types'
+import rest from './api'
 
 const AxiosInstance = axios.create({
   baseURL: '',
@@ -9,14 +10,23 @@ const AxiosInstance = axios.create({
   },
 })
 
+type CreateSessionParams = {
+  userId: string
+  productName: string
+}
+
 export const StripeService = {
-  createSession: async (body): Promise<any> => {
+  createSession: async (
+    body: CreateSessionParams,
+  ): Promise<{
+    url: string
+  }> => {
     try {
-      const stripeSesion = await AxiosInstance.post('/api/stripe/createSession', {
-        ...body,
+      const stripeSesion = await rest.post<{ data: { url: string } }>('/stripe/create_session', {
+        body,
       })
 
-      return stripeSesion.data.data
+      return stripeSesion.data
     } catch (e) {
       if (e instanceof AxiosError) {
         throw new StripeError(e.response.data.message, { statusCode: e.response.status })
@@ -26,11 +36,14 @@ export const StripeService = {
     }
   },
 
-  getUserSubs: async (): Promise<ISub> => {
+  getUserSubs: async (body: { userId: string }): Promise<ISub> => {
     try {
-      const stripeSesion = await AxiosInstance.post('/api/stripe/getUserSub', {})
+      const stripeSubscription = await rest.post<{ data: ISub }>('/stripe/user', {
+        body,
+      })
 
-      return stripeSesion.data.data
+      return stripeSubscription.data
+      // return stripeSesion.data.data
     } catch (e) {
       if (e instanceof AxiosError) {
         throw new StripeError(e.response.data.message, { statusCode: e.response.status })
@@ -39,13 +52,32 @@ export const StripeService = {
       }
     }
   },
-  createScheduleSub: async (body: { selectedProduct: string }): Promise<any> => {
+  createScheduleSub: async (body: { userId: string; changeProductId: string }): Promise<any> => {
     try {
-      const stripeSesion = await AxiosInstance.post('/api/stripe/createSchedules', {
-        ...body,
+      const stripeSesion = await rest.post<{
+        data: ISub
+      }>('/stripe/change', {
+        body,
       })
 
-      return stripeSesion.data.data
+      return stripeSesion.data
+    } catch (e) {
+      if (e instanceof AxiosError) {
+        throw new StripeError(e.response.data.message, { statusCode: e.response.status })
+      } else {
+        throw new Error(e.message)
+      }
+    }
+  },
+  cancelSubscription: async (body: { userId: string; endAtThePeriod: boolean }): Promise<any> => {
+    try {
+      const res = await rest.post<{
+        data: ISub
+      }>('/stripe/update', {
+        body,
+      })
+
+      return res.data
     } catch (e) {
       if (e instanceof AxiosError) {
         throw new StripeError(e.response.data.message, { statusCode: e.response.status })
@@ -69,11 +101,15 @@ export const StripeService = {
       }
     }
   },
-  getUpcomingInvoice: async (): Promise<IInvoice> => {
+  getUpcomingInvoice: async (body: { userId: string }): Promise<IInvoice> => {
     try {
-      const stripeSesion = await AxiosInstance.post('/api/stripe/getInvoice')
+      const stripeSesion = await rest.post<{ data: IInvoice }>('/stripe/getInvoice', {
+        body,
+      })
 
-      return stripeSesion.data.data
+      console.log(stripeSesion)
+
+      return stripeSesion.data
     } catch (e) {
       if (e instanceof AxiosError) {
         throw new StripeError(e.response.data.message, { statusCode: e.response.status })
@@ -95,13 +131,16 @@ export const StripeService = {
       }
     }
   },
-  listUserInvoice: async (body: { startingAfter?: string }): Promise<{ data: IInvoice[]; has_more: boolean }> => {
+  listUserInvoice: async (body: {
+    startingAfter?: string
+    userId: string
+  }): Promise<{ data: IInvoice[]; has_more: boolean }> => {
     try {
-      const stripeSesion = await AxiosInstance.post('/api/stripe/getListInvoice', {
-        ...body,
+      const stripeSesion = await rest.post<{ data: IInvoice[]; has_more: boolean }>('/stripe/getListInvoice', {
+        body,
       })
 
-      return stripeSesion.data.data
+      return stripeSesion
     } catch (e) {
       if (e instanceof AxiosError) {
         throw new StripeError(e.response.data.message, { statusCode: e.response.status })
