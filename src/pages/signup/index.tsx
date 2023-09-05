@@ -37,8 +37,8 @@ const SignUp: NextPage = (): React.ReactElement => {
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
-      firstName: user?.fullName.split(' ')?.[0] || '',
-      lastName: user?.fullName.split(' ')?.[1] || '',
+      firstName: user?.fullName?.split(' ')?.[0] || '',
+      lastName: user?.fullName?.split(' ')?.[1] || '',
       email: user?.primaryEmail || '',
       phoneNumber: user?.contact || '',
       birthDay: user?.dob || '',
@@ -104,6 +104,7 @@ const SignUp: NextPage = (): React.ReactElement => {
       case 'step2':
         return (
           <Step4
+            loading={loading}
             values={formik.values}
             handleInputChange={handleInputChange}
             setFieldTouched={setFieldTouched}

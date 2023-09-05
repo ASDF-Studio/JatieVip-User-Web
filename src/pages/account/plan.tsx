@@ -22,6 +22,12 @@ const Home: NextPage<Props> = () => {
     return <h1>redirecting to login page</h1>
   }
 
+  if (ready && !userSubscription) {
+    router.push('/dashboard')
+    return <h1>redirecting to dashboard</h1>
+  }
+
+
   return (
     <>
       <Head>

@@ -58,9 +58,9 @@ export const AccountSubs: FC<Props> = ({ classname, onCancel, userSubs }): React
           <Typography variant="heading3">{`${subscriptionName.title} Commitment Plan`}</Typography>
         </div>
         <div className="flex flex-col gap-[15px] max-w-[300px] sm:max-w-full sm:items-end">
-          {userSubs.type !== 'Mobile' && (
+          {userSubs?.type !== 'Mobile' && (
             <Tag
-              type={userSubs.type}
+              type={userSubs?.type}
               loading={loading}
               date={upcomingInvoice?.created}
               price={upcomingInvoice?.amount_due}

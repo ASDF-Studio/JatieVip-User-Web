@@ -67,6 +67,8 @@ const ManageSubs: FC<Props> = ({ className, sub }): ReactElement => {
           userId: user?.id,
         })
 
+        console.log("response is ===== ", res)
+
         setShowError(false)
         setCurrentSubs({
           ...res,

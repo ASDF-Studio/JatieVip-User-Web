@@ -36,14 +36,14 @@ export const CustomDatePicker: React.FC<Props> = ({ date = '', onChange, error =
         PaperProps={{
           sx: {
             '&& .Mui-selected': {
-              backgroundColor: '#19A3D1',
+              backgroundColor: '#d3a708',
               color: 'white',
             },
             '&& .Mui-selected:focus': {
-              backgroundColor: '#19A3D1',
+              backgroundColor: '#d3a708',
             },
             '&& .Mui-selected:hover': {
-              backgroundColor: '#19A3D1',
+              backgroundColor: '#d3a708',
             },
           },
         }}

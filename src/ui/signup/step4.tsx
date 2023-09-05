@@ -25,6 +25,7 @@ type Props = {
   errors: any
   touched: any
   onSumbit: any
+  loading: any
 }
 
 const Step4: React.FC<Props> = ({
@@ -34,11 +35,11 @@ const Step4: React.FC<Props> = ({
   setFieldValue,
   errors,
   touched,
-  onSumbit
+  onSumbit,
+  loading,
 }): React.ReactElement => {
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const [loading, setLoading] = useState<boolean>(false)
   const { firstName, lastName, email, phoneNumber, birthDay, gender, imageURL, location } = values
 
   const items = [
@@ -161,7 +162,7 @@ const Step4: React.FC<Props> = ({
                   <BasicSelect
                     error={touched?.gender && errors?.gender}
                     value={location}
-                    name="Country"
+                    name="location"
                     items={countryData}
                     onChange={(e) => {
                       setFieldTouched('gender', true)
