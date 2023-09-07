@@ -1,16 +1,16 @@
 export const SubsPLans = [
   {
     title: 'Monthly',
-    value: '$9.99',
+    value: '$12.99',
     weight: 1,
-    id: 'price_1Nk2tTGp4Ud4v7XQlEXRyTBc',
+    id: 'price_1NnjNiGp4Ud4v7XQMExp3bDl',
   },
   {
     title: 'Yearly',
     value: '$99',
     weight: 12,
-    discountValue: 'Save $20.88 with Yearly plan',
-    id: 'price_1Nk2xzGp4Ud4v7XQSi2rtqkA',
+    discountValue: 'Save $56.88 with Yearly plan',
+    id: 'price_1NnjNVGp4Ud4v7XQzdyAZpP3',
   },
 ]
 
