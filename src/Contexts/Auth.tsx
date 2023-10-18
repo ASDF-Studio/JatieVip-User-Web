@@ -10,7 +10,7 @@ import { IUser } from 'services/types'
 export interface AuthState {
   user?: IUser
   setUser?: React.Dispatch<React.SetStateAction<IUser>>
-  sendCode: (phoneNumber: string) => Promise<unknown>
+  sendCode: (phoneNumber: string, captchaCode: string) => Promise<unknown>
   updateUser?: (value: IUser) => void
   logOut?: () => void
   ready?: boolean
@@ -94,9 +94,10 @@ export const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) =>
     }
   }
 
-  const sendCode = (phoneNumber: string) => {
+  const sendCode = (phoneNumber: string, captchaCode: string) => {
     return AuthService.login({
       phoneNumber,
+      captcha: captchaCode
     })
   }
 
