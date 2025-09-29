@@ -276,8 +276,9 @@ This software and its documentation are proprietary to Airly Studio and are prot
 
 **Developed by Airly Studio**
 
-- **[Dorjsuren Enkhbold](https://github.com/dorjsurend)** - *Lead Developer*  
-- **[Taraqul Islam Rony](https://github.com/TIRony)** - *Developer*
+- **[Dorjsuren Enkhbold](https://github.com/dorjsurend)** - _Lead Developer & Architect_
+- **[Meraj Kazi](https://github.com/Meraj-Kazi)** - _Senior Developer_
+- **[Taraqul Islam Rony](https://github.com/TIRony)** - _Full Stack Developer_
 
 ## 🙏 Acknowledgments
 
